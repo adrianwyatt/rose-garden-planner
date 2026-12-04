@@ -498,6 +498,7 @@
   }
 
   // Move an item so its center is near (cx, cy), snapped to the grid and kept on the board.
+  const OVERHANG = new Set(['tree', 'building', 'bush', 'parasol']);
   function place(it, cx, cy) {
     if (isShape(it)) {
       const [bx, by] = center(it);
@@ -506,8 +507,16 @@
     }
     const p = plan(), [bw, bh] = bbox(it);
     let left = snap(cx - bw / 2), top = snap(cy - bh / 2);
-    left = Math.min(Math.max(left, 0), Math.max(p.w - bw, 0));
-    top = Math.min(Math.max(top, 0), Math.max(p.h - bh, 0));
+    if (OVERHANG.has(it.type)) {
+      // Trees, bushes, parasols, and buildings can hang over the edge. Enough stays on the board to select:
+      // 2 ft or a third of the piece, whichever is larger.
+      const kx = Math.min(bw, Math.max(2, bw / 3)), ky = Math.min(bh, Math.max(2, bh / 3));
+      left = Math.min(Math.max(left, kx - bw), p.w - kx);
+      top = Math.min(Math.max(top, ky - bh), p.h - ky);
+    } else {
+      left = Math.min(Math.max(left, 0), Math.max(p.w - bw, 0));
+      top = Math.min(Math.max(top, 0), Math.max(p.h - bh, 0));
+    }
     it.cx = left + bw / 2;
     it.cy = top + bh / 2;
   }
@@ -803,7 +812,8 @@
         '<path d="M0 -18C4 -27 13 -28 17 -24C13 -18 5 -17 0 -18Z" fill="#86a47c" stroke="#4f7049" stroke-width="1.2"/></g>';
     }
 
-    const layer = el('g', { id: 'pieces' }, plotEl);
+    // Pieces are cropped at the board edge, so a tree or building can hang over it.
+    const layer = el('g', { id: 'pieces', 'clip-path': 'url(#plot-clip)' }, plotEl);
     const order = p.items.map((it, i) => [it, i])
       .sort((a, b) => (DEFS[a[0].type].layer - DEFS[b[0].type].layer) || (a[1] - b[1]));
     const tall = ([it]) => state.sun.on && heightOf(it) > 0;
