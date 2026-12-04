@@ -1,14 +1,14 @@
 <svg width="96" height="48" viewBox="0 0 96 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_4_488)">
-<path d="M86 1H10C5.02944 1 1 5.02944 1 10V38C1 42.9706 5.02944 47 10 47H86C90.9706 47 95 42.9706 95 38V10C95 5.02944 90.9706 1 86 1Z" fill="#DEE5CD" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="#5F755A"/>
-<path d="M43.85 24C45.6578 30.7041 43.1678 35.494 36.38 38.37C31.8415 43.8538 26.2415 45.0338 19.58 41.91C12.1179 42.0503 7.62788 38.7369 6.11 31.97C1.34227 26.6567 1.34227 21.3434 6.11 16.03C7.62788 9.26313 12.1179 5.94979 19.58 6.09003C26.2415 2.96622 31.8415 4.14622 36.38 9.63003C43.1678 12.506 45.6578 17.296 43.85 24Z" fill="#DEE5CD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M24.93 33.67C25.5967 30.3367 27.93 29.3367 31.93 30.67" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M10.89 26.38C11.5567 23.0467 13.89 22.0467 17.89 23.38" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M24.27 17.94C24.9367 14.6067 27.27 13.6067 31.27 14.94" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M91.85 24C93.6578 30.7041 91.1678 35.494 84.38 38.37C79.8415 43.8538 74.2415 45.0338 67.58 41.91C60.1179 42.0503 55.6279 38.7369 54.11 31.97C49.3423 26.6567 49.3423 21.3434 54.11 16.03C55.6279 9.26313 60.1179 5.94979 67.58 6.09003C74.2415 2.96622 79.8415 4.14622 84.38 9.63003C91.1678 12.506 93.6578 17.296 91.85 24Z" fill="#EFF0DC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M72.93 33.67C73.5967 30.3367 75.93 29.3367 79.93 30.67" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M58.89 26.38C59.5567 23.0467 61.89 22.0467 65.89 23.38" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M72.27 17.94C72.9367 14.6067 75.27 13.6067 79.27 14.94" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
+<path d="M86 1H10C5.02944 1 1 5.02944 1 10V38C1 42.9706 5.02944 47 10 47H86C90.9706 47 95 42.9706 95 38V10C95 5.02944 90.9706 1 86 1Z" fill="#E1EBDB" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="#4F7049"/>
+<path d="M43.85 24C45.6578 30.7041 43.1678 35.494 36.38 38.37C31.8415 43.8538 26.2415 45.0338 19.58 41.91C12.1179 42.0503 7.62788 38.7369 6.11 31.97C1.34227 26.6567 1.34227 21.3434 6.11 16.03C7.62788 9.26313 12.1179 5.94979 19.58 6.09003C26.2415 2.96622 31.8415 4.14622 36.38 9.63003C43.1678 12.506 45.6578 17.296 43.85 24Z" fill="#E1EBDB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M24.93 33.67C25.5967 30.3367 27.93 29.3367 31.93 30.67" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M10.89 26.38C11.5567 23.0467 13.89 22.0467 17.89 23.38" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M24.27 17.94C24.9367 14.6067 27.27 13.6067 31.27 14.94" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M91.85 24C93.6578 30.7041 91.1678 35.494 84.38 38.37C79.8415 43.8538 74.2415 45.0338 67.58 41.91C60.1179 42.0503 55.6279 38.7369 54.11 31.97C49.3423 26.6567 49.3423 21.3434 54.11 16.03C55.6279 9.26313 60.1179 5.94979 67.58 6.09003C74.2415 2.96622 79.8415 4.14622 84.38 9.63003C91.1678 12.506 93.6578 17.296 91.85 24Z" fill="#F1F0E6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M72.93 33.67C73.5967 30.3367 75.93 29.3367 79.93 30.67" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M58.89 26.38C59.5567 23.0467 61.89 22.0467 65.89 23.38" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M72.27 17.94C72.9367 14.6067 75.27 13.6067 79.27 14.94" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
 </g>
 <defs>
 <clipPath id="clip0_4_488">

@@ -1,26 +1,26 @@
 <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M111.92 60C119.198 72.3004 116.451 81.6571 103.68 88.07C103.151 102.353 95.7812 108.739 81.57 107.23C73.4034 118.959 63.7501 120.346 52.61 111.39C39.3996 116.845 30.5296 112.795 26 99.24C11.9375 96.6843 6.66418 88.481 10.18 74.63C-0.266696 64.8766 -0.266696 55.1233 10.18 45.37C6.66418 31.5189 11.9375 23.3156 26 20.76C30.5296 7.20543 39.3996 3.15543 52.61 8.60997C63.7501 -0.345638 73.4034 1.04103 81.57 12.77C95.7812 11.2606 103.151 17.6473 103.68 31.93C116.451 38.3429 119.198 47.6995 111.92 60Z" fill="#DEE5CD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#5F755A"/>
-<path d="M60 60C74.2333 68.1467 87.25 68.1467 99.05 60C87.25 51.8533 74.2333 51.8533 60 60Z" fill="#EFF0DC" stroke-linecap="round" stroke-linejoin="round" stroke="#5F755A"/>
-<path d="M60 60H99.05" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M60 60C69.8067 78.8533 83.9967 87.9733 102.57 87.36C95.4167 70.2067 81.2267 61.0867 60 60Z" fill="#DEE5CD" stroke-linecap="round" stroke-linejoin="round" stroke="#5F755A"/>
-<path d="M60 60L102.57 87.36" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M60 60C58.5 76.3333 63.9067 88.1733 76.22 95.52C78.7333 81.4 73.3267 69.56 60 60Z" fill="#EFF0DC" stroke-linecap="round" stroke-linejoin="round" stroke="#5F755A"/>
-<path d="M60 60L76.22 95.52" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M60 60C46.92 76.7533 44.52 93.4467 52.8 110.08C65.4266 96.4533 67.8266 79.76 60 60Z" fill="#DEE5CD" stroke-linecap="round" stroke-linejoin="round" stroke="#5F755A"/>
-<path d="M60 60L52.8 110.08" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M60 60C44.52 65.42 35.9967 75.2567 34.43 89.51C48.3167 85.93 56.84 76.0933 60 60Z" fill="#EFF0DC" stroke-linecap="round" stroke-linejoin="round" stroke="#5F755A"/>
-<path d="M60 60L34.43 89.51" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M60 60C39.3267 55.0666 23.1433 59.82 11.45 74.26C29.0967 80.08 45.28 75.3266 60 60Z" fill="#DEE5CD" stroke-linecap="round" stroke-linejoin="round" stroke="#5F755A"/>
-<path d="M60 60L11.45 74.26" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M60 60C48.64 48.1733 36.15 44.5067 22.53 49C31.5567 60.14 44.0467 63.8067 60 60Z" fill="#EFF0DC" stroke-linecap="round" stroke-linejoin="round" stroke="#5F755A"/>
-<path d="M60 60L22.53 49" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M60 60C55.9 39.1467 44.8533 26.4 26.86 21.76C28.8933 40.2333 39.94 52.98 60 60Z" fill="#DEE5CD" stroke-linecap="round" stroke-linejoin="round" stroke="#5F755A"/>
-<path d="M60 60L26.86 21.76" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M60 60C66.04 44.7533 64.1867 31.87 54.44 21.35C48.0533 34.19 49.9067 47.0733 60 60Z" fill="#EFF0DC" stroke-linecap="round" stroke-linejoin="round" stroke="#5F755A"/>
-<path d="M60 60L54.44 21.35" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M60 60C77.2667 47.6133 84.2733 32.27 81.02 13.97C65.06 23.4966 58.0533 38.84 60 60Z" fill="#DEE5CD" stroke-linecap="round" stroke-linejoin="round" stroke="#5F755A"/>
-<path d="M60 60L81.02 13.97" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M60 60.0001C76.38 59.1601 87.33 52.1234 92.85 38.8901C78.5167 38.4101 67.5667 45.4467 60 60.0001Z" fill="#EFF0DC" stroke-linecap="round" stroke-linejoin="round" stroke="#5F755A"/>
-<path d="M60 60L92.85 38.89" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M60 62.6C61.436 62.6 62.6 61.436 62.6 60C62.6 58.5641 61.436 57.4 60 57.4C58.5641 57.4 57.4 58.5641 57.4 60C57.4 61.436 58.5641 62.6 60 62.6Z" fill="#E9D4AE" stroke-linecap="round" stroke-linejoin="round" stroke="#5F755A"/>
+<path d="M111.92 60C119.198 72.3004 116.451 81.6571 103.68 88.07C103.151 102.353 95.7812 108.739 81.57 107.23C73.4034 118.959 63.7501 120.346 52.61 111.39C39.3996 116.845 30.5296 112.795 26 99.24C11.9375 96.6843 6.66418 88.481 10.18 74.63C-0.266696 64.8766 -0.266696 55.1233 10.18 45.37C6.66418 31.5189 11.9375 23.3156 26 20.76C30.5296 7.20543 39.3996 3.15543 52.61 8.60997C63.7501 -0.345638 73.4034 1.04103 81.57 12.77C95.7812 11.2606 103.151 17.6473 103.68 31.93C116.451 38.3429 119.198 47.6995 111.92 60Z" fill="#E1EBDB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#4F7049"/>
+<path d="M60 60C74.2333 68.1467 87.25 68.1467 99.05 60C87.25 51.8533 74.2333 51.8533 60 60Z" fill="#F1F0E6" stroke-linecap="round" stroke-linejoin="round" stroke="#4F7049"/>
+<path d="M60 60H99.05" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M60 60C69.8067 78.8533 83.9967 87.9733 102.57 87.36C95.4167 70.2067 81.2267 61.0867 60 60Z" fill="#E1EBDB" stroke-linecap="round" stroke-linejoin="round" stroke="#4F7049"/>
+<path d="M60 60L102.57 87.36" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M60 60C58.5 76.3333 63.9067 88.1733 76.22 95.52C78.7333 81.4 73.3267 69.56 60 60Z" fill="#F1F0E6" stroke-linecap="round" stroke-linejoin="round" stroke="#4F7049"/>
+<path d="M60 60L76.22 95.52" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M60 60C46.92 76.7533 44.52 93.4467 52.8 110.08C65.4266 96.4533 67.8266 79.76 60 60Z" fill="#E1EBDB" stroke-linecap="round" stroke-linejoin="round" stroke="#4F7049"/>
+<path d="M60 60L52.8 110.08" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M60 60C44.52 65.42 35.9967 75.2567 34.43 89.51C48.3167 85.93 56.84 76.0933 60 60Z" fill="#F1F0E6" stroke-linecap="round" stroke-linejoin="round" stroke="#4F7049"/>
+<path d="M60 60L34.43 89.51" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M60 60C39.3267 55.0666 23.1433 59.82 11.45 74.26C29.0967 80.08 45.28 75.3266 60 60Z" fill="#E1EBDB" stroke-linecap="round" stroke-linejoin="round" stroke="#4F7049"/>
+<path d="M60 60L11.45 74.26" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M60 60C48.64 48.1733 36.15 44.5067 22.53 49C31.5567 60.14 44.0467 63.8067 60 60Z" fill="#F1F0E6" stroke-linecap="round" stroke-linejoin="round" stroke="#4F7049"/>
+<path d="M60 60L22.53 49" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M60 60C55.9 39.1467 44.8533 26.4 26.86 21.76C28.8933 40.2333 39.94 52.98 60 60Z" fill="#E1EBDB" stroke-linecap="round" stroke-linejoin="round" stroke="#4F7049"/>
+<path d="M60 60L26.86 21.76" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M60 60C66.04 44.7533 64.1867 31.87 54.44 21.35C48.0533 34.19 49.9067 47.0733 60 60Z" fill="#F1F0E6" stroke-linecap="round" stroke-linejoin="round" stroke="#4F7049"/>
+<path d="M60 60L54.44 21.35" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M60 60C77.2667 47.6133 84.2733 32.27 81.02 13.97C65.06 23.4966 58.0533 38.84 60 60Z" fill="#E1EBDB" stroke-linecap="round" stroke-linejoin="round" stroke="#4F7049"/>
+<path d="M60 60L81.02 13.97" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M60 60.0001C76.38 59.1601 87.33 52.1234 92.85 38.8901C78.5167 38.4101 67.5667 45.4467 60 60.0001Z" fill="#F1F0E6" stroke-linecap="round" stroke-linejoin="round" stroke="#4F7049"/>
+<path d="M60 60L92.85 38.89" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M60 62.6C61.436 62.6 62.6 61.436 62.6 60C62.6 58.5641 61.436 57.4 60 57.4C58.5641 57.4 57.4 58.5641 57.4 60C57.4 61.436 58.5641 62.6 60 62.6Z" fill="#E3CCA8" stroke-linecap="round" stroke-linejoin="round" stroke="#4F7049"/>
 </svg>

@@ -1,21 +1,21 @@
 <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_4_954)">
-<path d="M24 47C36.7025 47 47 36.7025 47 24C47 11.2975 36.7025 1 24 1C11.2975 1 1 11.2975 1 24C1 36.7025 11.2975 47 24 47Z" fill="#E9D4AE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#9A775D"/>
+<path d="M24 47C36.7025 47 47 36.7025 47 24C47 11.2975 36.7025 1 24 1C11.2975 1 1 11.2975 1 24C1 36.7025 11.2975 47 24 47Z" fill="#E3CCA8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#9A775D"/>
 <path d="M24 43C34.4934 43 43 34.4934 43 24C43 13.5066 34.4934 5 24 5C13.5066 5 5 13.5066 5 24C5 34.4934 13.5066 43 24 43Z" fill="#FCF2DE" stroke-linecap="round" stroke-linejoin="round" stroke="#9A775D"/>
-<path d="M24 24C29.4267 27.1067 34.3867 27.1067 38.88 24C34.3867 20.8934 29.4267 20.8934 24 24Z" fill="#EFF0DC" stroke-linecap="round" stroke-linejoin="round" stroke="#5F755A"/>
-<path d="M24 24H38.88" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M24 24C25.1867 31.6667 29.03 36.48 35.53 38.44C35.0567 31.6733 31.2133 26.86 24 24Z" fill="#DEE5CD" stroke-linecap="round" stroke-linejoin="round" stroke="#5F755A"/>
-<path d="M24 24L35.53 38.44" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M24 24C19.7733 28.6 18.6766 33.4367 20.71 38.51C24.73 34.81 25.8266 29.9733 24 24Z" fill="#EFF0DC" stroke-linecap="round" stroke-linejoin="round" stroke="#5F755A"/>
-<path d="M24 24L20.71 38.51" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M24 24C16.26 23.46 10.7133 26.1433 7.35999 32.05C14.0667 33.09 19.6133 30.4066 24 24Z" fill="#DEE5CD" stroke-linecap="round" stroke-linejoin="round" stroke="#5F755A"/>
-<path d="M24 24L7.35999 32.05" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M24 24C20.4467 18.86 15.9734 16.72 10.58 17.58C13.2934 22.32 17.7667 24.46 24 24Z" fill="#EFF0DC" stroke-linecap="round" stroke-linejoin="round" stroke="#5F755A"/>
-<path d="M24 24L10.58 17.58" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M24 24C26.24 16.5667 24.85 10.5667 19.83 6C17.3367 12.3067 18.7267 18.3067 24 24Z" fill="#DEE5CD" stroke-linecap="round" stroke-linejoin="round" stroke="#5F755A"/>
-<path d="M24 24L19.83 6" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
-<path d="M24 24C29.8 21.6733 32.88 17.7833 33.24 12.33C28.0133 13.93 24.9333 17.82 24 24Z" fill="#EFF0DC" stroke-linecap="round" stroke-linejoin="round" stroke="#5F755A"/>
-<path d="M24 24L33.24 12.33" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#829476"/>
+<path d="M24 24C29.4267 27.1067 34.3867 27.1067 38.88 24C34.3867 20.8934 29.4267 20.8934 24 24Z" fill="#F1F0E6" stroke-linecap="round" stroke-linejoin="round" stroke="#4F7049"/>
+<path d="M24 24H38.88" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M24 24C25.1867 31.6667 29.03 36.48 35.53 38.44C35.0567 31.6733 31.2133 26.86 24 24Z" fill="#E1EBDB" stroke-linecap="round" stroke-linejoin="round" stroke="#4F7049"/>
+<path d="M24 24L35.53 38.44" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M24 24C19.7733 28.6 18.6766 33.4367 20.71 38.51C24.73 34.81 25.8266 29.9733 24 24Z" fill="#F1F0E6" stroke-linecap="round" stroke-linejoin="round" stroke="#4F7049"/>
+<path d="M24 24L20.71 38.51" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M24 24C16.26 23.46 10.7133 26.1433 7.35999 32.05C14.0667 33.09 19.6133 30.4066 24 24Z" fill="#E1EBDB" stroke-linecap="round" stroke-linejoin="round" stroke="#4F7049"/>
+<path d="M24 24L7.35999 32.05" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M24 24C20.4467 18.86 15.9734 16.72 10.58 17.58C13.2934 22.32 17.7667 24.46 24 24Z" fill="#F1F0E6" stroke-linecap="round" stroke-linejoin="round" stroke="#4F7049"/>
+<path d="M24 24L10.58 17.58" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M24 24C26.24 16.5667 24.85 10.5667 19.83 6C17.3367 12.3067 18.7267 18.3067 24 24Z" fill="#E1EBDB" stroke-linecap="round" stroke-linejoin="round" stroke="#4F7049"/>
+<path d="M24 24L19.83 6" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
+<path d="M24 24C29.8 21.6733 32.88 17.7833 33.24 12.33C28.0133 13.93 24.9333 17.82 24 24Z" fill="#F1F0E6" stroke-linecap="round" stroke-linejoin="round" stroke="#4F7049"/>
+<path d="M24 24L33.24 12.33" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#86A47C"/>
 </g>
 <defs>
 <clipPath id="clip0_4_954">

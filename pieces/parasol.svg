@@ -1,11 +1,11 @@
 <svg width="216" height="216" viewBox="0 0 216 216" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M108 108H214.5C195.973 129.733 185.577 154.837 183.31 183.31L108 108Z" fill="#E9D4AE" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#8B6954"/>
-<path d="M108 108L183.31 183.31C154.837 185.577 129.733 195.973 108 214.5V108Z" fill="#FCF2DE" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#8B6954"/>
-<path d="M108 108V214.5C86.2666 195.973 61.1633 185.577 32.6899 183.31L108 108Z" fill="#E9D4AE" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#8B6954"/>
-<path d="M108 108L32.69 183.31C30.4233 154.837 20.0267 129.733 1.5 108H108Z" fill="#FCF2DE" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#8B6954"/>
-<path d="M108 108H1.5C20.0267 86.2666 30.4233 61.1633 32.69 32.6899L108 108Z" fill="#E9D4AE" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#8B6954"/>
-<path d="M108 108L32.6899 32.69C61.1633 30.4233 86.2666 20.0267 108 1.5V108Z" fill="#FCF2DE" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#8B6954"/>
-<path d="M108 108V1.5C129.733 20.0267 154.837 30.4233 183.31 32.69L108 108Z" fill="#E9D4AE" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#8B6954"/>
-<path d="M108 108L183.31 32.6899C185.577 61.1633 195.973 86.2666 214.5 108H108Z" fill="#FCF2DE" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#8B6954"/>
-<path d="M108 112C110.209 112 112 110.209 112 108C112 105.791 110.209 104 108 104C105.791 104 104 105.791 104 108C104 110.209 105.791 112 108 112Z" fill="#FCF2DE" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#8B6954"/>
+<path d="M108 108H214.5C195.973 129.733 185.577 154.837 183.31 183.31L108 108Z" fill="#E3CCA8" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#86684E"/>
+<path d="M108 108L183.31 183.31C154.837 185.577 129.733 195.973 108 214.5V108Z" fill="#FCF2DE" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#86684E"/>
+<path d="M108 108V214.5C86.2666 195.973 61.1633 185.577 32.6899 183.31L108 108Z" fill="#E3CCA8" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#86684E"/>
+<path d="M108 108L32.69 183.31C30.4233 154.837 20.0267 129.733 1.5 108H108Z" fill="#FCF2DE" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#86684E"/>
+<path d="M108 108H1.5C20.0267 86.2666 30.4233 61.1633 32.69 32.6899L108 108Z" fill="#E3CCA8" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#86684E"/>
+<path d="M108 108L32.6899 32.69C61.1633 30.4233 86.2666 20.0267 108 1.5V108Z" fill="#FCF2DE" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#86684E"/>
+<path d="M108 108V1.5C129.733 20.0267 154.837 30.4233 183.31 32.69L108 108Z" fill="#E3CCA8" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#86684E"/>
+<path d="M108 108L183.31 32.6899C185.577 61.1633 195.973 86.2666 214.5 108H108Z" fill="#FCF2DE" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#86684E"/>
+<path d="M108 112C110.209 112 112 110.209 112 108C112 105.791 110.209 104 108 104C105.791 104 104 105.791 104 108C104 110.209 105.791 112 108 112Z" fill="#FCF2DE" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#86684E"/>
 </svg>
