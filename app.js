@@ -13,6 +13,10 @@
   // Default outlines for curved shapes, in feet around (0, 0).
   const BED_POINTS = [[-5, 0], [-2.5, -3], [2.5, -2.5], [5, 0], [2.5, 2.5], [0, 1], [-2.5, 3]];
   const PATH_POINTS = [[-8, 2], [-3, 2], [3, -2], [8, -2]];
+  const LAWN_POINTS = [[-7.5, -1], [-4, -3.5], [2, -4.5], [7, -2], [7, 2.5], [1, 4], [-4, 4.5]];
+  // Curved shapes with a closed outline. The others are open paths.
+  const CLOSED = new Set(['curved-bed', 'lawn']);
+  const SHAPE_POINTS = { 'curved-bed': BED_POINTS, 'curved-path': PATH_POINTS, lawn: LAWN_POINTS };
   const SURFACES = { gravel: 'Gravel', pavers: 'Pavers', stones: 'Stepping stones', bark: 'Bark mulch' };
 
   // A piece with fixed-size styles. Each style: [key, name, art file, w, h]. The first style is the default.
@@ -34,6 +38,10 @@
         { id: 'building', name: 'Building', w: 12, h: 10, resize: 'both', layer: 1, kind: 'custom',
           roofs: { peaked: 'Peaked', flat: 'Flat' } },
         { id: 'greenhouse', name: 'Greenhouse', w: 7.5, h: 6, resize: 'both', layer: 1, kind: 'custom' },
+        { id: 'deck', name: 'Deck', w: 12, h: 8, resize: 'both', layer: 0, kind: 'custom' },
+        { id: 'pergola', name: 'Pergola', w: 12, h: 10, resize: 'both', layer: 3, kind: 'image' },
+        { id: 'trellis', name: 'Trellis', w: 8, h: 0.5, resize: 'length', layer: 2, kind: 'custom' },
+        { id: 'gate', name: 'Gate', w: 5, h: 0.5, resize: 'length', layer: 2, kind: 'custom' },
       ],
     },
     {
@@ -45,6 +53,7 @@
         { id: 'hedge', name: 'Hedge', w: 6, h: 2, resize: 'both', layer: 1, kind: 'custom' },
         { id: 'bed', name: 'Garden bed', w: 6, h: 3, resize: 'both', kind: 'bed', fills: true, raisable: true },
         { id: 'curved-bed', name: 'Curved bed', w: 10, h: 6, layer: 1, kind: 'shape', fills: true },
+        { id: 'lawn', name: 'Lawn', w: 16, h: 11, layer: 0, kind: 'shape' },
         { id: 'planter', name: 'Planter', w: 2.5, h: 2.5, resize: 'both', kind: 'planter',
           fills: ['flowers', 'greenery'], shapes: { round: 'Round', square: 'Square' } },
       ],
@@ -61,6 +70,7 @@
         { id: 'rect-table', name: 'Rectangular table', w: 4.5, h: 2.5, resize: 'both', kind: 'custom' },
         ['parasol', 'Parasol', 9, 9],
         styled('bbq', 'Grill', [['gas', 'Gas grill', 'gas-bbq', 5, 2.5], ['kettle', 'Kettle grill', 'kettle-bbq', 2.5, 2.5]]),
+        styled('fire-pit', 'Fire pit', [['round', 'Round fire pit', 'round-fire-pit', 4, 4], ['square', 'Square fire pit', 'square-fire-pit', 4, 4]]),
         ['jacuzzi', 'Hot tub', 7.5, 7.5],
         ['lounging-blanket', 'Picnic blanket', 7, 5], ['sunbathing-towel', 'Beach towel', 6.5, 3],
         { id: 'water-feature', name: 'Pond', w: 6, h: 4, resize: 'both', kind: 'image' },
@@ -74,13 +84,22 @@
       ],
     },
     {
-      index: 'D', name: 'Cars, bikes & bins',
+      index: 'D', name: 'Cars, bikes & utilities',
       pieces: [
         styled('car', 'Car', [['compact', 'Compact car', 'compact-car', 15.5, 6], ['suv', 'SUV', 'suv', 17.5, 7]]),
         styled('bike', 'Bike', [['bicycle', 'Bicycle', 'bicycle', 6, 2], ['cargo', 'Cargo bicycle', 'cargo-bicycle', 7.5, 2.5],
           ['scooter', 'Scooter', 'scooter', 6, 2.5], ['motorbike', 'Motorbike', 'motorbike', 7.5, 3]]),
         styled('bin', 'Bin', [['compost', 'Compost bin', 'compost-bin', 3, 3], ['wheelie', 'Trash can', 'wheelie-bin', 2, 2.5]]),
         ['wheelbarrow', 'Wheelbarrow', 5, 2.5],
+        ['rain-barrel', 'Rain barrel', 2, 2.25], ['hose-reel', 'Hose reel', 2.5, 2], ['ac-unit', 'AC unit', 3, 3],
+      ],
+    },
+    {
+      index: 'F', name: 'Pets & wildlife',
+      pieces: [
+        ['chicken-coop', 'Chicken coop', 6, 4], ['dog-house', 'Dog house', 4, 3],
+        { id: 'dog', name: 'Dog', w: 3, h: 1.5, layer: 4, kind: 'image' }, { id: 'cat', name: 'Cat', w: 2, h: 1, layer: 4, kind: 'image' },
+        ['beehive', 'Beehive', 2, 2], ['bird-bath', 'Bird bath', 2.5, 2.5],
       ],
     },
     {
@@ -88,10 +107,10 @@
       pieces: [
         ['standing-adult', 'Standing', 2, 1.75], ['walking-adult', 'Walking', 2, 3.25],
         ['seated-upright', 'Sitting', 2, 2.75], ['sitting-cross-legged', 'Cross-legged', 2.75, 2.75],
-        ['kneeling-gardener', 'Kneeling', 2.25, 3], ['sunbathing', 'Sunbathing', 6, 2.75],
-        ['reclining-in-hammock', 'In hammock', 5.5, 2.5], ['walking-child', 'Child walking', 1.5, 2.5],
+        ['kneeling-gardener', 'Gardening', 2.25, 3], ['sunbathing', 'Sunbathing', 6, 2.75],
+        ['reclining-in-hammock', 'Lounging', 5.5, 2.5], ['walking-child', 'Child walking', 1.5, 2.5],
         // Retired from the library. Kept so that older plans still draw them.
-        { id: 'lounging', name: 'Lounging', w: 6, h: 2, kind: 'image', hidden: true },
+        { id: 'lounging', name: 'Lounging on blanket', w: 6, h: 2, kind: 'image', hidden: true },
         { id: 'floating', name: 'Floating', w: 6, h: 3.5, kind: 'image', hidden: true },
       ],
     },
@@ -114,7 +133,7 @@
       return def;
     });
   }
-  const ART_V = 2; // Change this number when the piece art files change.
+  const ART_V = 5; // Change this number when the piece art files change.
   const isShape = it => DEFS[it.type].kind === 'shape';
 
   /* ---------- Fill patterns (shared by the board and thumbnails) ---------- */
@@ -151,6 +170,10 @@
       '<g fill="#e1ebdb" stroke="#4f7049" stroke-width=".9">' +
       '<path d="M9 4c3 2 3 7 0 9c-3-2-3-7 0-9z"/><path d="M27 22c3 2 3 7 0 9c-3-2-3-7 0-9z"/></g>' +
       '<path d="M9 6v6M27 24v6" stroke="#86A47C" stroke-width=".8"/></pattern>';
+
+  PATTERNS += '<pattern id="lawn" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#E3ECD6"/>' +
+    '<path d="M8 6C6 6.7 4.7 8.7 4 12C2.7 9.3 1.3 8.7 0 10M4 12C3.3 8.7 2.3 6.3 1 5M25 23C23 23.7 21.7 25.7 21 29C19.7 26.3 18.3 25.7 17 27M21 29C20.3 25.7 19.3 23.3 18 22" ' +
+    'fill="none" stroke="#8DA785" stroke-linecap="round" stroke-linejoin="round"/></pattern>';
 
   PATTERNS += Object.entries(FILLS).map(([k, [, a]]) =>
     `<pattern id="fill-${k}" width="48" height="48" patternUnits="userSpaceOnUse"><rect width="48" height="48" fill="${a.soil}"/>${a.tile}</pattern>`).join('');
@@ -211,6 +234,9 @@
 
   /* ---------- Generated art ---------- */
   function shapeInner(type, pts, width, surface, bedFill) {
+    if (type === 'lawn') {
+      return `<path d="${pathD(pts, true)}" fill="url(#lawn)" stroke="#65845D" stroke-width="2" stroke-linejoin="round"/>`;
+    }
     if (type === 'curved-bed') {
       const k = FILLS[bedFill] ? bedFill : 'flowers';
       return `<path d="${pathD(pts, true)}" fill="url(#fill-${k})" stroke="${fillArt(k).edge}" stroke-width="3" stroke-linejoin="round"/>`;
@@ -231,8 +257,8 @@
 
   // A standalone SVG of a curved shape, for library thumbnails and the drag ghost.
   function shapeSvg(type) {
-    const pts = type === 'curved-bed' ? BED_POINTS : PATH_POINTS;
-    const width = 3, pad = type === 'curved-bed' ? 0.3 : width / 2 + 0.3;
+    const pts = SHAPE_POINTS[type];
+    const width = 3, pad = CLOSED.has(type) ? 0.3 : width / 2 + 0.3;
     const b = ptsBox(pts);
     const x = (b.x0 - pad) * PX, y = (b.y0 - pad) * PX, w = (b.x1 - b.x0 + 2 * pad) * PX, h = (b.y1 - b.y0 + 2 * pad) * PX;
     return `<svg xmlns="${NS}" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}"><defs>${PATTERNS}</defs>${shapeInner(type, pts, width, 'gravel', 'flowers')}</svg>`;
@@ -278,6 +304,34 @@
       }
       const r = Math.min(9, H / 4);
       return open + `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="${r}" fill="#e1ebdb" stroke="#4f7049" stroke-width="1.4"/>${shrubs}</svg>`;
+    }
+    if (type === 'deck') {
+      // Boards about 7.5 in wide, with staggered end joints every 8 ft, from the Figma timber deck.
+      const rows = Math.max(2, Math.round((H - 8) / 15)), rh = (H - 8) / rows, tones = ['#F2E5CC', '#DFC5A2', '#E8D1AE'];
+      let s = `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="2" fill="#BC986F" stroke="#896C52" stroke-width="1.5"/>`;
+      for (let r = 0; r < rows; r++) {
+        const y = 4 + r * rh;
+        s += `<rect x="4" y="${y}" width="${W - 8}" height="${rh}" fill="${tones[r % 3]}" stroke="#896C52" stroke-width=".8"/>`;
+        for (let x = 4 + (2 + 2 * (r % 3)) * PX; x < W - 8; x += 8 * PX) s += `<path d="M${x} ${y + 0.5}V${y + rh - 0.5}" stroke="#896C52" stroke-width=".9"/>`;
+        s += `<path d="M12 ${y + rh * 0.55}H${Math.min(W - 12, 43)}" stroke="#BC986F" stroke-width=".7" stroke-linecap="round"/>`;
+      }
+      return open + s + '</svg>';
+    }
+    if (type === 'trellis') {
+      let x = '';
+      for (let a = 4; a + 6 <= W - 4; a += 6.3) x += `M${a.toFixed(1)} 2l6 ${H - 4}M${a.toFixed(1)} ${H - 2}l6 -${H - 4}`;
+      return open + `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="1" fill="#F2E5CC" stroke="#896C52"/>` +
+        `<path d="${x}" stroke="#BC986F" stroke-linecap="round"/>` +
+        `<rect x="1" y="1" width="4" height="${H - 2}" fill="#BC986F" stroke="#896C52" stroke-width=".85"/>` +
+        `<rect x="${W - 5}" y="1" width="4" height="${H - 2}" fill="#BC986F" stroke="#896C52" stroke-width=".85"/></svg>`;
+    }
+    if (type === 'gate') {
+      // Short fence stubs, two posts, and a dashed line for the swing of the gate.
+      return open + `<rect x="1" y="3" width="26" height="6" rx="1" fill="#DFC5A2" stroke="#896C52" stroke-width="1.2"/>` +
+        `<rect x="${W - 27}" y="3" width="26" height="6" rx="1" fill="#DFC5A2" stroke="#896C52" stroke-width="1.2"/>` +
+        `<rect x="24" y="1" width="6" height="10" rx="1" fill="#BC986F" stroke="#896C52"/>` +
+        `<rect x="${W - 30}" y="1" width="6" height="10" rx="1" fill="#BC986F" stroke="#896C52"/>` +
+        `<path d="M33 6H${W - 33}" stroke="#A3927E" stroke-width=".9" stroke-dasharray="3 3" stroke-linecap="round"/></svg>`;
     }
     if (type === 'patio') {
       return open + `<defs>${PATTERNS}</defs>` +
@@ -545,12 +599,12 @@
   // Typical heights in feet. Pieces not listed are flat and cast no shadow.
   const HEIGHTS = {
     fence: 6, building: 12, greenhouse: 8, tree: 25, bush: 4, hedge: 4,
-    planter: 2, bin: 3.5,
+    planter: 2, bin: 3.5, pergola: 9, trellis: 6, 'chicken-coop': 5, 'dog-house': 3, 'ac-unit': 3, 'rain-barrel': 3.5, beehive: 2.5,
     parasol: 8, 'swing-set': 8, slide: 6, trampoline: 3, car: 5.5,
     'standing-adult': 5.5, 'walking-adult': 5.5, 'walking-child': 3.5, 'kneeling-gardener': 3, 'seated-upright': 4,
   };
   // Pieces with a raised canopy: the shadow starts at these fractions of the height.
-  const CANOPY = { tree: [0.3, 1], parasol: [0.8, 0.9] };
+  const CANOPY = { tree: [0.3, 1], parasol: [0.8, 0.9], pergola: [0.85, 1] };
   const ROUND = new Set(['parasol', 'trampoline']);
   const heightOf = it => (isShape(it) ? 0 : (it.height ?? HEIGHTS[it.type] ?? 0));
   const sunNow = () => SUN.position(state.sun.lat, state.sun.date, state.sun.minutes);
@@ -728,10 +782,14 @@
   /* ---------- Library ---------- */
   // Other words that find a piece in search: old names and common synonyms.
   const ALIASES = {
-    'standing-adult': 'adult', 'walking-adult': 'adult', 'seated-upright': 'adult seated', 'kneeling-gardener': 'gardener',
+    'standing-adult': 'adult', 'walking-adult': 'adult', 'seated-upright': 'adult seated', 'kneeling-gardener': 'gardener kneeling',
     bbq: 'bbq barbecue', sunlounger: 'sunlounger sun lounger', bin: 'wheelie bin compost',
     jacuzzi: 'jacuzzi spa', bed: 'bed raised', 'water-feature': 'water feature fountain',
     'lounging-blanket': 'lounging blanket', 'sunbathing-towel': 'sunbathing towel',
+    'reclining-in-hammock': 'hammock reclining relaxing', lawn: 'grass turf yard', deck: 'timber wood decking',
+    gate: 'gate opening', 'fire-pit': 'fire firepit campfire', 'ac-unit': 'air conditioner condenser hvac',
+    'chicken-coop': 'chickens hens', dog: 'pet puppy', cat: 'pet kitten', 'dog-house': 'kennel dog', 'bird-bath': 'birds birdbath',
+    'rain-barrel': 'water butt rainwater', 'hose-reel': 'hose water',
   };
   const searchText = p => [p.name, ...Object.values(p.styles || {}).map(st => st[0]), ALIASES[p.id] || '']
     .join(' ').toLowerCase();
@@ -755,8 +813,8 @@
         b.className = 'card';
         b.dataset.type = p.id;
         b.setAttribute('aria-label', `Add ${p.name}`);
-        const tw = p.id === 'fence' ? 8 : (p.kind === 'custom' || p.kind === 'bed' ? Math.min(p.w, 8) : p.w);
-        const th = p.id === 'fence' ? 0.5 : (p.kind === 'custom' || p.kind === 'bed' ? Math.min(p.h, 6) : p.h);
+        const tw = p.id === 'fence' || p.id === 'trellis' ? 8 : p.id === 'gate' ? 5 : (p.kind === 'custom' || p.kind === 'bed' ? Math.min(p.w, 8) : p.w);
+        const th = p.id === 'fence' || p.id === 'trellis' || p.id === 'gate' ? 0.5 : (p.kind === 'custom' || p.kind === 'bed' ? Math.min(p.h, 6) : p.h);
         b.innerHTML = `<span class="thumb"><img alt="" draggable="false" src="${hrefFor(p.id, tw, th)}"></span>` +
           `<span class="name">${p.name}</span>`;
         grid.appendChild(b);
@@ -894,7 +952,7 @@
     const it = selected && find(selected);
     if (!it) return;
     if (isShape(it)) {
-      const closed = it.type === 'curved-bed';
+      const closed = CLOSED.has(it.type);
       el('path', { d: `M${it.pts.map(p => `${p[0] * PX} ${p[1] * PX}`).join('L')}${closed ? 'Z' : ''}`, class: 'sel-poly' }, host);
       it.pts.forEach((p, i) => {
         el('circle', { cx: p[0] * PX, cy: p[1] * PX, r: 7, class: 'handle pt' + (i === selectedPt ? ' active' : ''), 'data-pt': i }, host);
@@ -952,7 +1010,7 @@
     const def = DEFS[it.type];
     // Fixed-size pieces show their size. Resizable pieces show it in their fields.
     let body = isShape(it) || def.resize ? '' : `<p class="muted">${fmt(it.w)} × ${fmt(it.h)}</p>`;
-    if (it.type === 'curved-bed') {
+    if (CLOSED.has(it.type)) {
       body = `<p class="muted">Area: ${Math.round(curveArea(it.pts))} sq ft<br>Edge: ${Math.round(curveLength(it.pts, true))} ft</p>`;
     } else if (it.type === 'curved-path') {
       const L = curveLength(it.pts, false);
@@ -1113,7 +1171,7 @@
   }
   function deletePoint() {
     const it = selected && find(selected);
-    const min = it && it.type === 'curved-bed' ? 3 : 2;
+    const min = it && CLOSED.has(it.type) ? 3 : 2;
     if (!it || selectedPt === null || it.pts.length <= min) return false;
     checkpoint();
     it.pts.splice(selectedPt, 1);
@@ -1137,7 +1195,7 @@
     checkpoint();
     let it;
     if (def.kind === 'shape') {
-      const pts = type === 'curved-bed' ? BED_POINTS : PATH_POINTS;
+      const pts = SHAPE_POINTS[type];
       it = { uid: uid(), type, pts: pts.map(p => [...p]), label: '' };
       if (type === 'curved-path') { it.width = 3; it.surface = 'gravel'; }
       if (def.fills) it.fill = 'flowers';
@@ -1157,7 +1215,7 @@
   }
   // Insert a point where the user clicked on the edge of a selected curved shape.
   function tryInsertPoint(it, f) {
-    const closed = it.type === 'curved-bed';
+    const closed = CLOSED.has(it.type);
     let best = null;
     for (const s of sample(it.pts, closed, 24)) {
       const d = Math.hypot(s.p[0] - f.x, s.p[1] - f.y);
@@ -1269,7 +1327,7 @@
       const def = DEFS[libDrag.type], s = screenPxPerFoot();
       let w = def.w, h = def.h;
       if (def.kind === 'shape') {
-        const b = ptsBox(def.id === 'curved-bed' ? BED_POINTS : PATH_POINTS), pad = def.id === 'curved-bed' ? 0.3 : 1.8;
+        const b = ptsBox(SHAPE_POINTS[def.id]), pad = CLOSED.has(def.id) ? 0.3 : 1.8;
         w = b.x1 - b.x0 + 2 * pad; h = b.y1 - b.y0 + 2 * pad;
       }
       const img = document.createElement('img');
@@ -1545,7 +1603,7 @@
       if (def.kind === 'shape') {
         if (!Array.isArray(i.pts)) continue;
         const pts = i.pts.filter(p => Array.isArray(p)).slice(0, 200).map(p => [num(p[0], 0, w, 0), num(p[1], 0, h, 0)]);
-        if (pts.length < (i.type === 'curved-bed' ? 3 : 2)) continue;
+        if (pts.length < (CLOSED.has(i.type) ? 3 : 2)) continue;
         Object.assign(base, { pts });
         if (i.type === 'curved-path') Object.assign(base, { width: num(i.width, 1, 20, 3), surface: SURFACES[i.surface] ? i.surface : 'gravel' });
         if (def.fills) base.fill = FILLS[i.fill] ? i.fill : 'flowers';
