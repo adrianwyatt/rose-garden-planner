@@ -133,7 +133,7 @@
       return def;
     });
   }
-  const ART_V = 5; // Change this number when the piece art files change.
+  const ART_V = 6; // Change this number when the piece art files change.
   const isShape = it => DEFS[it.type].kind === 'shape';
 
   /* ---------- Fill patterns (shared by the board and thumbnails) ---------- */
