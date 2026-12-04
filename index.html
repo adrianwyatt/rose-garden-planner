@@ -15,7 +15,7 @@
       document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=65">
+  <link rel="stylesheet" href="styles.css?v=66">
   <script type="importmap">
     { "imports": { "three": "./vendor/three/three.module.js" } }
   </script>
@@ -128,19 +128,35 @@
     <div class="preview-head">
       <div>
         <h2 id="preview-title">Garden in 3D</h2>
-        <p id="preview-note">Read-only preview. Edit in 2D; heights and models are approximate. Sun &amp; shade is available in 2D.</p>
+        <p id="preview-note">Read-only preview. Edit in 2D; heights and models are approximate.</p>
       </div>
       <form method="dialog"><button autofocus aria-label="Close 3D preview">Close</button></form>
     </div>
     <div id="preview-viewport" aria-busy="false"></div>
     <p id="preview-status" role="status" hidden></p>
-    <div class="preview-controls" role="group" aria-label="3D camera">
-      <button id="preview-zoom-in" aria-label="Zoom in">+</button>
-      <button id="preview-zoom-out" aria-label="Zoom out">-</button>
-      <button id="preview-reset">Reset view</button>
-      <button id="preview-retry" hidden>Try again</button>
+    <div class="preview-bar">
+      <div class="preview-controls" role="group" aria-label="3D camera">
+        <button id="preview-zoom-in" aria-label="Zoom in">+</button>
+        <button id="preview-zoom-out" aria-label="Zoom out">-</button>
+        <button id="preview-reset">Reset view</button>
+        <button id="preview-retry" hidden>Try again</button>
+      </div>
+      <div class="preview-sun" role="group" aria-label="Sun and shade">
+        <button id="preview-sun" class="toggle" aria-pressed="false">Sun &amp; shade</button>
+        <div id="preview-sun-tools" class="preview-sun-tools" hidden>
+          <button id="preview-play" type="button">Play day</button>
+          <input id="preview-time" type="range" min="300" max="1290" step="5" aria-label="Time of day">
+          <strong id="preview-time-text"></strong>
+          <div class="seasons">
+            <button type="button" class="chip" data-season="06-21">Summer</button>
+            <button type="button" class="chip" data-season="03-20">Spring / fall</button>
+            <button type="button" class="chip" data-season="12-21">Winter</button>
+          </div>
+        </div>
+      </div>
     </div>
-    <p id="preview-help">Drag to orbit. Scroll or pinch to zoom. Right-drag or use two fingers to pan. With the view focused: arrow keys orbit, + / - zoom, Home resets.</p>
+    <p id="preview-sun-readout" class="sun-readout" hidden></p>
+    <p id="preview-help">Drag to orbit. Scroll or pinch to zoom. Right-drag or use two fingers to pan. With the view focused: arrow keys orbit, + / - zoom, Home resets. Sun &amp; shade uses the location and north set in the 2D panel.</p>
   </dialog>
 
   <footer class="footnote">
@@ -151,6 +167,6 @@
   <script src="bed-art.js?v=64"></script>
   <script src="sun.js?v=64"></script>
   <script src="zip-lat.js?v=64"></script>
-  <script src="app.js?v=65"></script>
+  <script src="app.js?v=66"></script>
 </body>
 </html>

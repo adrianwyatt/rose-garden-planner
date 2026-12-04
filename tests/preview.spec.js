@@ -26,13 +26,18 @@ async function seed(page, a = plan) {
 async function open(page) {
   await page.getByRole('button', { name: 'View in 3D' }).click();
   const canvas = page.locator('#preview-viewport canvas');
-  await expect(canvas).toHaveAttribute('data-ready', 'true');
+  // Ready once the pieces have grown in and the first full frame is drawn.
+  await expect(canvas).toHaveAttribute('data-ready', 'true', { timeout: 30000 });
   // Wait for the demand-driven renderer, not just the canvas being mounted.
   await canvas.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   return canvas;
 }
 const saved = page => page.evaluate(() => JSON.parse(localStorage.getItem('garden-planner-v1')).plans);
-const capture = canvas => canvas.screenshot({ style: '#preview-viewport canvas { outline: none !important; }' });
+// Let the on-demand renderer draw the latest change before taking a picture.
+const capture = async canvas => {
+  await canvas.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  return canvas.screenshot({ style: '#preview-viewport canvas { outline: none !important; }' });
+};
 
 test('renders, orbits, zooms, resets, and closes without editing the plan', async ({ page }) => {
   const errors = [];
@@ -89,6 +94,8 @@ test('refreshes for edits and plan switches; empty and mobile views work', async
 });
 
 test('every catalog piece has a model and repeated openings release canvases', async ({ page }) => {
+  // The heaviest scene: about 70 pieces, opened three times in a software renderer.
+  test.setTimeout(150000);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await seed(page, { w: 200, h: 200, items: [] });
@@ -106,7 +113,7 @@ test('every catalog piece has a model and repeated openings release canvases', a
   expect(errors).toEqual([]);
 });
 
-test('model geometry preserves positions, clockwise rotation, heights, and curved footprints', async ({ page }) => {
+test('model geometry preserves positions, clockwise rotation, heights, stacking, and curved footprints', async ({ page }) => {
   await page.goto('/');
   const geometry = await page.evaluate(async () => {
     const THREE = await import('three');
@@ -118,6 +125,8 @@ test('model geometry preserves positions, clockwise rotation, heights, and curve
       { type: 'tree', uid: 't', cx: 5, cy: 5, w: 4, h: 4, modelHeight: 0 },
       { type: 'curved-path', uid: 'p', width: 4, surface: 'bark', outline: [[2, 20], [8, 20], [12, 20]] },
       { type: 'lawn', uid: 'l', outline: [[30, 20], [40, 20], [40, 28], [30, 28]] },
+      { type: 'deck', uid: 'deck', cx: 30, cy: 6, w: 8, h: 6, rot: 0 },
+      { type: 'bench', uid: 'bench', cx: 30, cy: 6, w: 5, h: 2, rot: 0 },
     ] }, { fadeTrees: true });
     const result = {};
     for (const g of root.children.filter(child => child.userData.uid)) {
@@ -125,34 +134,151 @@ test('model geometry preserves positions, clockwise rotation, heights, and curve
       result[g.userData.uid] = {
         min: box.min.toArray(), max: box.max.toArray(), position: g.position.toArray(),
         rotation: g.rotation.y, size: box.getSize(new THREE.Vector3()).toArray(),
-        opacity: g.children[0].material.opacity,
+        opacity: g.children[0]?.material.opacity,
       };
     }
     let geometryDisposals = 0, materialDisposals = 0;
     const geos = new Set(), mats = new Set();
-    root.traverse(node => { if (node.geometry) geos.add(node.geometry); if (node.material) mats.add(node.material); });
+    root.traverse(node => {
+      if (node.geometry) geos.add(node.geometry);
+      for (const m of [node.material].flat()) if (m) mats.add(m);
+    });
     geos.forEach(g => g.addEventListener('dispose', () => geometryDisposals++));
     mats.forEach(m => m.addEventListener('dispose', () => materialDisposals++));
     disposeGarden(root);
     return { result, disposed: geometryDisposals === geos.size && materialDisposals === mats.size };
   });
-  const { b, raised, flat, t, p, l } = geometry.result;
+  const { b, raised, flat, t, p, l, deck, bench } = geometry.result;
   expect(b.position[0]).toBe(12);
   expect(b.position[2]).toBe(9);
   expect(b.rotation).toBeCloseTo(-Math.PI / 2);
-  expect(b.size[0]).toBeCloseTo(4.064);
+  expect(b.size[0]).toBeCloseTo(4);
   expect(b.size[1]).toBeCloseTo(10);
   expect(b.size[2]).toBeCloseTo(8);
-  expect(raised.size[1]).toBeGreaterThan(flat.size[1] * 5);
+  // A raised bed is 1.5 ft tall and an in-ground bed 0.35 ft, with the same plants on top.
+  expect(raised.size[1] - flat.size[1]).toBeCloseTo(1.15);
   expect(t.size[1]).toBe(0);
   expect(t.opacity).toBe(.22);
-  expect(p.min[0]).toBeCloseTo(2);
-  expect(p.max[0]).toBeCloseTo(12);
+  // The path keeps its 2D width and round ends.
+  expect(p.min[0]).toBeCloseTo(0);
+  expect(p.max[0]).toBeCloseTo(14);
   expect(p.min[2]).toBeCloseTo(18);
   expect(p.max[2]).toBeCloseTo(22);
   expect(l.min[0]).toBeCloseTo(30);
   expect(l.max[2]).toBeCloseTo(28);
+  // A bench on a deck stands on the deck.
+  expect(bench.min[1]).toBeCloseTo(deck.max[1]);
+  expect(deck.max[1]).toBeCloseTo(.7);
   expect(geometry.disposed).toBe(true);
+});
+
+test('the 3D ground shows the 2D drawing and pieces wear their own 2D art', async ({ page }) => {
+  await page.goto('/');
+  const maps = await page.evaluate(async () => {
+    const { buildGarden, disposeGarden } = await import('./garden-3d.js');
+    const drawing = document.createElement('canvas'), art = document.createElement('canvas');
+    const root = buildGarden({
+      w: 10, h: 10, ground: { image: drawing, x0: -1, z0: -1, x1: 11, z1: 11 },
+      items: [
+        { type: 'lawn', uid: 'lawn', outline: [[1, 1], [9, 1], [9, 9], [1, 9]] },
+        { type: 'jacuzzi', uid: 'tub', cx: 5, cy: 5, w: 4, h: 4, art },
+      ],
+    });
+    const top = uid => {
+      const mesh = root.children.find(g => g.userData.uid === uid).children.find(m => Array.isArray(m.material));
+      // Slabs put their top first; boxes put it third, as three.js orders box faces.
+      return (mesh.material.length === 2 ? mesh.material[0] : mesh.material[2]).map?.image;
+    };
+    const result = {
+      ground: root.getObjectByName('ground').material[2].map?.image === drawing,
+      lawn: top('lawn') === drawing,
+      tub: top('tub') === art,
+    };
+    disposeGarden(root);
+    return result;
+  });
+  expect(maps).toEqual({ ground: true, lawn: true, tub: true });
+});
+
+test('the 3D sun comes from the same direction as in 2D', async ({ page }) => {
+  await page.goto('/');
+  const vectors = await page.evaluate(async () => {
+    const { sunVector } = await import('./garden-3d.js');
+    // Noon sun in the south at 45°. With north at the top of the board, south is the bottom (+z).
+    return [sunVector(45, 180, 0).toArray(), sunVector(45, 180, 90).toArray(), sunVector(10, 90, 0).toArray()];
+  });
+  const close = (a, b) => a.forEach((v, i) => expect(v).toBeCloseTo(b[i]));
+  close(vectors[0], [0, Math.SQRT1_2, Math.SQRT1_2]);
+  // Turning north to the right of the board puts the south sun on the left.
+  close(vectors[1], [-Math.SQRT1_2, Math.SQRT1_2, 0]);
+  // A morning sun in the east is low on the right of the board.
+  close(vectors[2], [Math.cos(10 * Math.PI / 180), Math.sin(10 * Math.PI / 180), 0]);
+});
+
+test('Sun & shade in 3D lights the garden by the time of day and shares settings with 2D', async ({ page }) => {
+  await seed(page);
+  const before = await saved(page);
+  const canvas = await open(page);
+  const dialog = page.getByRole('dialog');
+  await expect(canvas).toHaveAttribute('data-sun', 'off');
+  const lamp = await capture(canvas);
+  await dialog.getByRole('button', { name: 'Sun & shade' }).click();
+  await expect(dialog.getByRole('button', { name: 'Sun & shade' })).toHaveAttribute('aria-pressed', 'true');
+  await dialog.getByRole('button', { name: 'Summer' }).click();
+  const time = dialog.getByRole('slider', { name: 'Time of day' });
+  await time.fill('540');
+  await expect(dialog.locator('#preview-time-text')).toHaveText('9:00 am');
+  await expect(dialog.locator('#preview-sun-readout')).toContainText('Sunrise');
+  await expect(canvas).toHaveAttribute('data-sun', 'day');
+  await expect(canvas).toHaveAttribute('aria-label', /Sun \d+° high in the east/);
+  const morning = await capture(canvas);
+  await time.fill('1080');
+  await expect(canvas).toHaveAttribute('aria-label', /in the (west|northwest)/);
+  const evening = await capture(canvas);
+  expect(morning.equals(lamp)).toBe(false);
+  expect(evening.equals(morning)).toBe(false);
+  await time.fill('1290');
+  await expect(canvas).toHaveAttribute('data-sun', 'night');
+  await dialog.getByRole('button', { name: 'Play day' }).click();
+  await expect(dialog.getByRole('button', { name: 'Pause' })).toBeVisible();
+  await expect(dialog.locator('#preview-time-text')).not.toHaveText('9:30 pm');
+  await dialog.getByRole('button', { name: 'Pause' }).click();
+  await time.fill('720');
+  await dialog.getByRole('button', { name: 'Close 3D preview' }).click();
+  // The 2D board shows the same sun, and the plan is unchanged.
+  await expect(page.getByRole('button', { name: 'Sun & shade' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#sun-time')).toHaveValue('720');
+  await expect(page.locator('#sun-time-text')).toHaveText('12:00 pm');
+  const sun = await page.evaluate(() => JSON.parse(localStorage.getItem('garden-planner-v1')).sun);
+  expect(sun).toMatchObject({ on: true, minutes: 720, date: '06-21' });
+  expect(await saved(page)).toEqual(before);
+  // Turning the sun off in 3D turns it off in 2D too.
+  await open(page);
+  await expect(canvas).toHaveAttribute('data-sun', 'day');
+  await dialog.getByRole('button', { name: 'Sun & shade' }).click();
+  await expect(canvas).toHaveAttribute('data-sun', 'off');
+  await expect(dialog.locator('#preview-sun-tools')).toBeHidden();
+  await dialog.getByRole('button', { name: 'Close 3D preview' }).click();
+  await expect(page.getByRole('button', { name: 'Sun & shade' })).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('pond ripples do not draw as black ovals in pictures of the board', async ({ page }) => {
+  await seed(page, { w: 20, h: 14, items: [{ uid: 'pond', type: 'water-feature', cx: 10, cy: 7, w: 12, h: 8, rot: 0 }] });
+  await page.getByText('Export', { exact: true }).click();
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export PNG' }).click()]);
+  const png = require('fs').readFileSync(await download.path()).toString('base64');
+  // The 3D ground and the PNG export draw the board the same way. Sample the middle of the first ripple.
+  const pixel = await page.evaluate(async data => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${data}`;
+    await img.decode();
+    const canvas = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height });
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    const scale = 2, px = 24, left = 34, top = 24;
+    return [...ctx.getImageData(scale * (left + 4 * px + 12 * px * .45), scale * (top + 3 * px + 8 * px * .55), 1, 1).data];
+  }, png);
+  expect(pixel[0] + pixel[1] + pixel[2]).toBeGreaterThan(300);
 });
 
 test('graphics failure is explicit and leaves the 2D editor usable', async ({ page }) => {
@@ -191,7 +317,7 @@ test('closing during lazy loading does not mount a hidden renderer', async ({ pa
   const gate = new Promise(resolve => { release = resolve; });
   let requested;
   const waiting = new Promise(resolve => { requested = resolve; });
-  await page.route('**/viewer-3d.js?v=65', async route => {
+  await page.route('**/viewer-3d.js?v=66', async route => {
     requested();
     await gate;
     await route.continue();
