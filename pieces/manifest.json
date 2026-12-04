@@ -1,0 +1,422 @@
+[
+  {
+    "id": "shade-tree",
+    "name": "Shade tree",
+    "category": "Trees & shrubs",
+    "w": 336,
+    "h": 336
+  },
+  {
+    "id": "ornamental-tree",
+    "name": "Ornamental tree",
+    "category": "Trees & shrubs",
+    "w": 240,
+    "h": 240
+  },
+  {
+    "id": "small-tree",
+    "name": "Small tree",
+    "category": "Trees & shrubs",
+    "w": 168,
+    "h": 168
+  },
+  {
+    "id": "leafy-bush",
+    "name": "Leafy bush",
+    "category": "Trees & shrubs",
+    "w": 120,
+    "h": 120
+  },
+  {
+    "id": "flowering-bush",
+    "name": "Flowering bush",
+    "category": "Trees & shrubs",
+    "w": 96,
+    "h": 96
+  },
+  {
+    "id": "compact-shrub",
+    "name": "Compact shrub",
+    "category": "Trees & shrubs",
+    "w": 72,
+    "h": 72
+  },
+  {
+    "id": "short-hedge",
+    "name": "Short hedge",
+    "category": "Beds & garden",
+    "w": 96,
+    "h": 48
+  },
+  {
+    "id": "long-hedge",
+    "name": "Long hedge",
+    "category": "Beds & garden",
+    "w": 192,
+    "h": 48
+  },
+  {
+    "id": "flowerbed",
+    "name": "Flowerbed",
+    "category": "Beds & garden",
+    "w": 144,
+    "h": 72
+  },
+  {
+    "id": "mixed-flowerbed",
+    "name": "Mixed flowerbed",
+    "category": "Beds & garden",
+    "w": 96,
+    "h": 72
+  },
+  {
+    "id": "growing-bed",
+    "name": "Growing bed",
+    "category": "Beds & garden",
+    "w": 144,
+    "h": 72
+  },
+  {
+    "id": "greenhouse-bay",
+    "name": "Greenhouse bay",
+    "category": "Beds & garden",
+    "w": 60,
+    "h": 144
+  },
+  {
+    "id": "3-bay-greenhouse",
+    "name": "3-bay greenhouse",
+    "category": "Beds & garden",
+    "w": 180,
+    "h": 144
+  },
+  {
+    "id": "round-planter",
+    "name": "Round planter",
+    "category": "Beds & garden",
+    "w": 48,
+    "h": 48
+  },
+  {
+    "id": "flower-pot",
+    "name": "Flower pot",
+    "category": "Beds & garden",
+    "w": 60,
+    "h": 60
+  },
+  {
+    "id": "square-planter",
+    "name": "Square planter",
+    "category": "Beds & garden",
+    "w": 72,
+    "h": 72
+  },
+  {
+    "id": "compost-bin",
+    "name": "Compost bin",
+    "category": "Beds & garden",
+    "w": 72,
+    "h": 72
+  },
+  {
+    "id": "wheelie-bin",
+    "name": "Wheelie bin",
+    "category": "Beds & garden",
+    "w": 48,
+    "h": 60
+  },
+  {
+    "id": "water-feature",
+    "name": "Water feature",
+    "category": "Beds & garden",
+    "w": 144,
+    "h": 96
+  },
+  {
+    "id": "wheelbarrow",
+    "name": "Wheelbarrow",
+    "category": "Beds & garden",
+    "w": 120,
+    "h": 60
+  },
+  {
+    "id": "raised-growing-bed",
+    "name": "Raised growing bed",
+    "category": "Beds & garden",
+    "w": 96,
+    "h": 72
+  },
+  {
+    "id": "parasol",
+    "name": "Parasol",
+    "category": "Outdoor furniture",
+    "w": 216,
+    "h": 216
+  },
+  {
+    "id": "sunlounger",
+    "name": "Sunlounger",
+    "category": "Outdoor furniture",
+    "w": 156,
+    "h": 60
+  },
+  {
+    "id": "six-seat-dining-set",
+    "name": "Six-seat dining set",
+    "category": "Outdoor furniture",
+    "w": 216,
+    "h": 144
+  },
+  {
+    "id": "picnic-dining-set",
+    "name": "Picnic dining set",
+    "category": "Outdoor furniture",
+    "w": 168,
+    "h": 120
+  },
+  {
+    "id": "modular-sofa",
+    "name": "Modular sofa",
+    "category": "Outdoor furniture",
+    "w": 192,
+    "h": 72
+  },
+  {
+    "id": "modular-corner",
+    "name": "Modular corner",
+    "category": "Outdoor furniture",
+    "w": 192,
+    "h": 144
+  },
+  {
+    "id": "round-lounge-table",
+    "name": "Round lounge table",
+    "category": "Outdoor furniture",
+    "w": 84,
+    "h": 84
+  },
+  {
+    "id": "lounge-coffee-table",
+    "name": "Lounge coffee table",
+    "category": "Outdoor furniture",
+    "w": 108,
+    "h": 60
+  },
+  {
+    "id": "lounge-chair",
+    "name": "Lounge chair",
+    "category": "Outdoor furniture",
+    "w": 72,
+    "h": 72
+  },
+  {
+    "id": "garden-bench",
+    "name": "Garden bench",
+    "category": "Outdoor furniture",
+    "w": 120,
+    "h": 48
+  },
+  {
+    "id": "long-bench",
+    "name": "Long bench",
+    "category": "Outdoor furniture",
+    "w": 144,
+    "h": 48
+  },
+  {
+    "id": "gas-bbq",
+    "name": "Gas BBQ",
+    "category": "Outdoor furniture",
+    "w": 120,
+    "h": 60
+  },
+  {
+    "id": "kettle-bbq",
+    "name": "Kettle BBQ",
+    "category": "Outdoor furniture",
+    "w": 60,
+    "h": 60
+  },
+  {
+    "id": "jacuzzi",
+    "name": "Jacuzzi",
+    "category": "Outdoor furniture",
+    "w": 180,
+    "h": 180
+  },
+  {
+    "id": "hammock",
+    "name": "Hammock",
+    "category": "Outdoor furniture",
+    "w": 240,
+    "h": 96
+  },
+  {
+    "id": "modular-single-seat",
+    "name": "Modular single seat",
+    "category": "Outdoor furniture",
+    "w": 72,
+    "h": 72
+  },
+  {
+    "id": "compact-car",
+    "name": "Compact car",
+    "category": "Vehicles & playground",
+    "w": 372,
+    "h": 144
+  },
+  {
+    "id": "suv",
+    "name": "SUV",
+    "category": "Vehicles & playground",
+    "w": 420,
+    "h": 168
+  },
+  {
+    "id": "scooter",
+    "name": "Scooter",
+    "category": "Vehicles & playground",
+    "w": 144,
+    "h": 60
+  },
+  {
+    "id": "motorbike",
+    "name": "Motorbike",
+    "category": "Vehicles & playground",
+    "w": 180,
+    "h": 72
+  },
+  {
+    "id": "bicycle",
+    "name": "Bicycle",
+    "category": "Vehicles & playground",
+    "w": 144,
+    "h": 48
+  },
+  {
+    "id": "cargo-bicycle",
+    "name": "Cargo bicycle",
+    "category": "Vehicles & playground",
+    "w": 180,
+    "h": 60
+  },
+  {
+    "id": "trampoline",
+    "name": "Trampoline",
+    "category": "Vehicles & playground",
+    "w": 240,
+    "h": 240
+  },
+  {
+    "id": "swing-set",
+    "name": "Swing set",
+    "category": "Vehicles & playground",
+    "w": 192,
+    "h": 144
+  },
+  {
+    "id": "slide",
+    "name": "Slide",
+    "category": "Vehicles & playground",
+    "w": 168,
+    "h": 72
+  },
+  {
+    "id": "sandbox",
+    "name": "Sandbox",
+    "category": "Vehicles & playground",
+    "w": 120,
+    "h": 120
+  },
+  {
+    "id": "standing-adult",
+    "name": "Standing adult",
+    "category": "Outdoor people",
+    "w": 48,
+    "h": 42
+  },
+  {
+    "id": "walking-adult",
+    "name": "Walking adult",
+    "category": "Outdoor people",
+    "w": 48,
+    "h": 78
+  },
+  {
+    "id": "walking-child",
+    "name": "Walking child",
+    "category": "Outdoor people",
+    "w": 36,
+    "h": 60
+  },
+  {
+    "id": "running-adult",
+    "name": "Running adult",
+    "category": "Outdoor people",
+    "w": 60,
+    "h": 90
+  },
+  {
+    "id": "kneeling-gardener",
+    "name": "Kneeling gardener",
+    "category": "Outdoor people",
+    "w": 54,
+    "h": 72
+  },
+  {
+    "id": "seated-upright",
+    "name": "Seated upright",
+    "category": "Outdoor people",
+    "w": 48,
+    "h": 66
+  },
+  {
+    "id": "sitting-cross-legged",
+    "name": "Sitting cross-legged",
+    "category": "Outdoor people",
+    "w": 66,
+    "h": 66
+  },
+  {
+    "id": "lounging",
+    "name": "Lounging",
+    "category": "Outdoor people",
+    "w": 144,
+    "h": 48
+  },
+  {
+    "id": "reclining-in-hammock",
+    "name": "Reclining in hammock",
+    "category": "Outdoor people",
+    "w": 132,
+    "h": 60
+  },
+  {
+    "id": "sunbathing",
+    "name": "Sunbathing",
+    "category": "Outdoor people",
+    "w": 144,
+    "h": 66
+  },
+  {
+    "id": "floating",
+    "name": "Floating",
+    "category": "Outdoor people",
+    "w": 144,
+    "h": 84
+  },
+  {
+    "id": "lounging-blanket",
+    "name": "Lounging blanket",
+    "category": "Outdoor people",
+    "w": 168,
+    "h": 120
+  },
+  {
+    "id": "sunbathing-towel",
+    "name": "Sunbathing towel",
+    "category": "Outdoor people",
+    "w": 156,
+    "h": 72
+  }
+]

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garden planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+  <header class="intro">
+    <div>
+      <p class="eyebrow">Field notes &nbsp;/&nbsp; 01</p>
+      <h1>Garden planner</h1>
+      <p class="lede">Plan your yard to scale. Drag pieces onto the grid, move them around, and compare two layouts.</p>
+    </div>
+    <div class="scale" aria-label="Scale: one quarter inch equals one foot">
+      <p class="eyebrow">Architectural scale</p>
+      <p class="scale-value">¼″ = 1′ &nbsp;/&nbsp; 1:48</p>
+      <div class="scale-bar"><span></span><span></span><span></span><span></span></div>
+      <div class="scale-labels"><span>0</span><span>5′</span><span>10′</span></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tabs" role="tablist" aria-label="Plans">
+      <button class="tab" role="tab" data-plan="A"><span class="letter">A</span>Plan A</button>
+      <button class="tab" role="tab" data-plan="B"><span class="letter">B</span>Plan B</button>
+    </div>
+    <div class="tools">
+      <button id="undo" title="Undo (Cmd+Z)">Undo</button>
+      <button id="redo" title="Redo (Shift+Cmd+Z)">Redo</button>
+      <button id="trees" aria-pressed="false">Fade large trees</button>
+      <button id="copy">Copy to Plan B</button>
+      <button id="share" class="primary">Share plan</button>
+      <button id="png">Export PNG</button>
+      <button id="print">Print to scale</button>
+      <button id="clear" class="danger">Clear plan</button>
+    </div>
+  </div>
+
+  <div id="shared-banner" class="banner" role="region" aria-label="Shared plan" hidden>
+    <p><strong>Someone shared a garden plan with you.</strong> <span id="shared-info"></span> Where do you want to open it?</p>
+    <div class="banner-actions">
+      <button data-into="A">Open in Plan A</button>
+      <button data-into="B">Open in Plan B</button>
+      <button id="shared-dismiss" class="link">Not now</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <main class="workspace">
+    <aside class="library" aria-label="Pieces to place">
+      <input type="search" id="search" placeholder="Search pieces" aria-label="Search pieces">
+      <p class="hint">Drag a piece onto the board, or click it to add it to the middle.</p>
+      <div id="categories"></div>
+    </aside>
+
+    <section class="board-panel" aria-label="Planning board">
+      <div class="board-head">
+        <h2 id="board-title"><span class="letter">A</span>Plan A</h2>
+        <div class="dims">
+          <span id="dims-text"></span>
+          <button id="edit-size" class="link">Change size</button>
+          <form id="size-form" hidden>
+            <label>Width <input id="size-w" type="number" min="5" max="200" step="1" required></label>
+            <span>×</span>
+            <label>Length <input id="size-h" type="number" min="5" max="200" step="1" required></label>
+            <span>ft</span>
+            <button type="submit">Apply</button>
+            <button type="button" id="size-cancel" class="link">Cancel</button>
+          </form>
+        </div>
+      </div>
+      <div class="board-wrap">
+        <svg id="board" xmlns="http://www.w3.org/2000/svg" role="application" aria-label="Garden board"></svg>
+      </div>
+      <div class="board-foot">
+        <span>GRID: 1 FT &nbsp;/&nbsp; MAJOR LINES: 5 FT</span>
+        <span>Arrow keys move 6 in. Shift + arrow moves 5 ft. R rotates. Delete removes.</span>
+      </div>
+    </section>
+
+    <aside class="inspector" id="inspector" aria-label="Selected piece"></aside>
+  </main>
+
+  <p class="footnote">Sizes are typical planning sizes. Measure your site and products before you build. Your plans save in this browser only.</p>
+
+  <script src="app.js?v=5"></script>
+</body>
+</html>

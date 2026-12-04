@@ -1,0 +1,20 @@
+<svg width="180" height="144" viewBox="0 0 180 144" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_4_930)">
+<path d="M177 1H3C1.89543 1 1 1.89543 1 3V141C1 142.105 1.89543 143 3 143H177C178.105 143 179 142.105 179 141V3C179 1.89543 178.105 1 177 1Z" fill="#C4DEDA" stroke-width="1.5" stroke="#567977"/>
+<path d="M2 72H178" stroke-width="1.4" stroke="#567977"/>
+<path d="M5 5H55C55.5523 5 56 5.44772 56 6V138C56 138.552 55.5523 139 55 139H5C4.44772 139 4 138.552 4 138V6C4 5.44772 4.44772 5 5 5Z" stroke-width="0.9" stroke="#567977"/>
+<path d="M24 42L37 29M33 41L39 35" stroke-linecap="round" stroke="#567977"/>
+<path d="M24 114L37 101M33 113L39 107" stroke-linecap="round" stroke="#567977"/>
+<path d="M65 5H115C115.552 5 116 5.44772 116 6V138C116 138.552 115.552 139 115 139H65C64.4477 139 64 138.552 64 138V6C64 5.44772 64.4477 5 65 5Z" stroke-width="0.9" stroke="#567977"/>
+<path d="M84 42L97 29M93 41L99 35" stroke-linecap="round" stroke="#567977"/>
+<path d="M84 114L97 101M93 113L99 107" stroke-linecap="round" stroke="#567977"/>
+<path d="M125 5H175C175.552 5 176 5.44772 176 6V138C176 138.552 175.552 139 175 139H125C124.448 139 124 138.552 124 138V6C124 5.44772 124.448 5 125 5Z" stroke-width="0.9" stroke="#567977"/>
+<path d="M144 42L157 29M153 41L159 35" stroke-linecap="round" stroke="#567977"/>
+<path d="M144 114L157 101M153 113L159 107" stroke-linecap="round" stroke="#567977"/>
+</g>
+<defs>
+<clipPath id="clip0_4_930">
+<rect width="180" height="144" fill="white"/>
+</clipPath>
+</defs>
+</svg>
