@@ -176,16 +176,34 @@ button.quiet:hover { background: var(--card-hover); }
 .card .name { font-size: 13px; font-weight: 500; margin-top: 6px; }
 
 /* Board */
-.board-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.board-head { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .history { display: flex; gap: 2px; }
 button.icon-btn { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; }
 /* View toggles: a toggle that is on reads as selected, not as the main action. */
-.view-toggles { display: flex; gap: 6px; }
+.view-toggles { display: flex; flex-wrap: wrap; gap: 6px; }
 button.toggle { border-radius: 999px; padding: 5px 12px; font-size: 13px; }
 button.toggle[aria-pressed="true"] { background: var(--chip); color: var(--ink); border-color: var(--sage); }
 button.toggle[aria-pressed="true"]::before { content: "✓ "; font-weight: 600; }
 .board-wrap { background: var(--board-wrap); border-radius: 8px; padding: 8px; }
 #board { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
+
+/* The modal leaves editing and exports on the 2D board. */
+#preview-3d { width: min(1200px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 20px; border: 1px solid var(--border); border-radius: 12px; color: var(--ink); background: var(--panel); overflow: auto; }
+#preview-3d::backdrop { background: rgb(0 0 0 / .55); }
+.preview-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+.preview-head h2 { margin: 0; font: 400 26px var(--serif); }
+#preview-note, #preview-help { color: var(--ink-2); font-size: 13px; line-height: 1.5; }
+#preview-viewport { height: min(60dvh, 640px); min-height: 180px; background: var(--board-wrap); border-radius: 8px; overflow: hidden; }
+#preview-viewport canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#preview-viewport canvas:focus-visible { outline: 3px solid var(--sage); outline-offset: -3px; }
+.preview-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; margin-top: 12px; }
+.preview-controls, .preview-sun, .preview-sun-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.preview-sun-tools { gap: 8px 12px; }
+#preview-time { width: min(240px, 60vw); accent-color: #d99a1e; }
+#preview-time-text { min-width: 64px; font-weight: 600; }
+#preview-sun-readout { margin-top: 10px; }
+#preview-status { padding: 10px; background: var(--warm); border-radius: 8px; }
+@media print { #preview-3d { display: none !important; } }
 
 .piece { cursor: grab; }
 .piece.dragging { cursor: grabbing; }

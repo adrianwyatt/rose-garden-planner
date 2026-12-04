@@ -656,6 +656,7 @@
     host.textContent = '';
     renderCompass();
     renderSunPanel();
+    renderPreviewSun();
     if (!state.sun.on) return;
     const p = plan(), sun = sunNow();
     if (sun.alt < 1) {
@@ -742,15 +743,18 @@
     const h = Math.floor(m / 60) % 24, mm = String(Math.round(m % 60)).padStart(2, '0');
     return `${h % 12 || 12}:${mm} ${h < 12 ? 'am' : 'pm'}`;
   };
+  function daylightText() {
+    const rs = SUN.riseSet(state.sun.lat, state.sun.date);
+    return rs === 'up' ? 'The sun does not set today.' : rs === 'down' ? 'The sun does not rise today.'
+      : `Sunrise ${clockText(rs[0])}, sunset ${clockText(rs[1])}.`;
+  }
   function renderSunPanel() {
     const panel = $('#sun-panel');
     panel.hidden = !state.sun.on;
     if (!state.sun.on) return;
-    const s = state.sun, rs = SUN.riseSet(s.lat, s.date);
+    const s = state.sun;
     $('#sun-time-text').textContent = clockText(s.minutes);
-    const day = rs === 'up' ? 'The sun does not set today.' : rs === 'down' ? 'The sun does not rise today.'
-      : `Sunrise ${clockText(rs[0])}, sunset ${clockText(rs[1])}.`;
-    $('#sun-readout').textContent = day;
+    $('#sun-readout').textContent = daylightText();
     for (const [id, v] of [['sun-time', s.minutes], ['sun-lat', s.lat], ['sun-north', s.north]]) {
       if (document.activeElement !== $('#' + id)) $('#' + id).value = v;
     }
@@ -778,6 +782,140 @@
     return n;
   }
   const board = $('#board');
+
+  /* ---------- Read-only 3D preview ---------- */
+  const previewDialog = $('#preview-3d'), previewHost = $('#preview-viewport');
+  let preview = null, previewRequest = 0;
+  const previewControls = enabled => {
+    for (const id of ['preview-zoom-in', 'preview-zoom-out', 'preview-reset']) $('#' + id).disabled = !enabled;
+  };
+  function previewError(error) {
+    console.error('Unable to display the 3D garden preview:', error);
+    preview?.dispose();
+    preview = null;
+    previewHost.setAttribute('aria-busy', 'false');
+    $('#preview-status').hidden = false;
+    $('#preview-status').textContent = 'The 3D preview could not be displayed. It needs a browser with WebGL 2 and hardware acceleration. Try again or close this window to keep editing in 2D; your plan is unchanged.';
+    $('#preview-retry').hidden = false;
+    previewControls(false);
+  }
+  // A piece's own 2D art, about 48 pixels per foot, for the top of its 3D model.
+  const artCache = new Map();
+  function pieceArt(it) {
+    const href = hrefFor(it.type, it.w, it.h, it);
+    const w = Math.min(1024, Math.ceil(it.w * 48)), h = Math.min(1024, Math.ceil(it.h * 48)), key = `${href} ${w}x${h}`;
+    if (!artCache.has(key)) {
+      if (artCache.size > 200) artCache.clear();
+      artCache.set(key, (async () => {
+        const img = new Image();
+        img.src = href;
+        await img.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        return canvas;
+      })().catch(() => {
+        artCache.delete(key);
+        return null;
+      }));
+    }
+    return artCache.get(key);
+  }
+  // The 2D drawing of the flat pieces, in light colors with the grid and rulers, to cover the 3D ground.
+  async function groundArt(isFlat) {
+    boardMode = 'light'; renderBoard();
+    const clone = board.cloneNode(true);
+    boardMode = null; renderBoard();
+    clone.querySelectorAll('#selection, #labels, #compass, #sunglow, #shadows, .empty-hint, .empty-sprout').forEach(n => n.remove());
+    clone.querySelectorAll('.piece').forEach(g => { if (!isFlat(find(g.dataset.uid))) g.remove(); });
+    const [vw, vh] = boardSize(), p = plan();
+    const scale = Math.min(3, 4096 / Math.max(vw, vh), Math.sqrt(8e6 / (vw * vh)));
+    return {
+      image: await drawSvg(clone, vw, vh, scale, '#f1eee5'),
+      x0: -M.l / PX, z0: -M.t / PX, x1: p.w + M.r / PX, z1: p.h + M.b / PX,
+    };
+  }
+  async function previewPlan(viewer) {
+    const p = plan();
+    const items = await Promise.all(p.items.map(async it => ({
+      ...it,
+      modelHeight: it.height ?? HEIGHTS[it.type],
+      layer: DEFS[it.type].layer,
+      category: CATEGORIES.find(cat => cat.pieces.some(def => def.id === it.type)).index,
+      outline: isShape(it) ? sample(it.pts, CLOSED.has(it.type)).map(point => point.p) : null,
+      art: viewer.wantsArt(it) ? await pieceArt(it) : null,
+    })));
+    return { w: p.w, h: p.h, items, ground: await groundArt(it => viewer.GROUND_TYPES.has(it.type)) };
+  }
+  // The sun for the 3D view, from the same settings as the 2D board.
+  function sunView() {
+    const s = state.sun, sun = sunNow(), rs = SUN.riseSet(s.lat, s.date), path = [];
+    if (s.on && rs !== 'down') {
+      const [from, to] = rs === 'up' ? [0, 1440] : rs;
+      for (let m = from; m <= to; m += 15) path.push(SUN.position(s.lat, s.date, m));
+    }
+    const label = sun.alt >= 1 ? `Sun ${Math.round(sun.alt)}° high in the ${SUN.compassName(sun.az)} at ${clockText(s.minutes)}` : `Night, ${clockText(s.minutes)}`;
+    return { on: s.on, alt: sun.alt, az: sun.az, north: s.north, path, label };
+  }
+  function renderPreviewSun() {
+    const s = state.sun, time = $('#preview-time');
+    $('#preview-sun').setAttribute('aria-pressed', String(s.on));
+    $('#preview-sun-tools').hidden = !s.on;
+    $('#preview-sun-readout').hidden = !s.on;
+    if (s.on) {
+      if (document.activeElement !== time) time.value = s.minutes;
+      time.setAttribute('aria-valuetext', clockText(s.minutes));
+      $('#preview-time-text').textContent = clockText(s.minutes);
+      const [m, d] = s.date.split('-').map(Number);
+      const date = new Date(2025, m - 1, d).toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
+      $('#preview-sun-readout').textContent = `${date}. ${daylightText()}`;
+    }
+    preview?.setSun(sunView());
+  }
+  async function openPreview() {
+    if (!previewDialog.open) previewDialog.showModal();
+    const request = ++previewRequest;
+    preview?.dispose();
+    preview = null;
+    previewControls(false);
+    previewHost.setAttribute('aria-busy', 'true');
+    $('#preview-status').hidden = false;
+    $('#preview-status').textContent = 'Growing your 3D garden...';
+    $('#preview-retry').hidden = true;
+    $('#preview-title').textContent = `Plan ${state.active} in 3D`;
+    renderPreviewSun();
+    try {
+      const viewer = await import('./viewer-3d.js?v=66');
+      if (request !== previewRequest || !previewDialog.open) return;
+      const snapshot = await previewPlan(viewer);
+      if (request !== previewRequest || !previewDialog.open) return;
+      preview = viewer.createPreview(previewHost, snapshot, {
+        fadeTrees: state.fadeTrees,
+        dark: document.documentElement.dataset.theme === 'dark',
+        sun: sunView(),
+        motion: !matchMedia('(prefers-reduced-motion: reduce)').matches,
+        onError: previewError,
+      });
+      previewHost.setAttribute('aria-busy', 'false');
+      $('#preview-status').hidden = snapshot.items.length > 0;
+      $('#preview-status').textContent = 'Your garden is empty. Close the preview and add pieces to the 2D board to see them here.';
+      previewControls(true);
+    } catch (error) {
+      if (request === previewRequest && previewDialog.open) previewError(error);
+    }
+  }
+  $('#view-3d').onclick = openPreview;
+  $('#preview-retry').onclick = openPreview;
+  $('#preview-reset').onclick = () => preview?.reset();
+  $('#preview-zoom-in').onclick = () => preview?.zoom(.8);
+  $('#preview-zoom-out').onclick = () => preview?.zoom(1.25);
+  previewDialog.addEventListener('close', () => {
+    previewRequest++;
+    preview?.dispose();
+    preview = null;
+    $('#view-3d').focus();
+  });
 
   /* ---------- Library ---------- */
   // Other words that find a piece in search: old names and common synonyms.
@@ -1371,6 +1509,7 @@
 
   /* ---------- Keyboard ---------- */
   document.addEventListener('keydown', e => {
+    if (previewDialog.open) return;
     if (e.target.matches && e.target.matches('input, textarea, select')) return;
     const mod = e.metaKey || e.ctrlKey;
     if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
@@ -1430,8 +1569,10 @@
     if (state.fadeTrees && selected && DEFS[find(selected)?.type]?.bigTree) select(null);
     save(); renderAll();
   };
-  $('#sun').onclick = () => {
+  // Sun & shade has the same controls in 2D and in the 3D preview, and they share one setting.
+  $('#sun').onclick = $('#preview-sun').onclick = () => {
     state.sun.on = !state.sun.on;
+    if (!state.sun.on && playFrame) stopPlay();
     save(); renderAll();
   };
   const sunSet = (patch, store = true) => {
@@ -1439,7 +1580,7 @@
     if (store) save();
     renderShadows();
   };
-  $('#sun-time').addEventListener('input', e => { stopPlay(); sunSet({ minutes: +e.target.value }); });
+  for (const id of ['#sun-time', '#preview-time']) $(id).addEventListener('input', e => { stopPlay(); sunSet({ minutes: +e.target.value }); });
   $('#sun-north').addEventListener('input', e => sunSet({ north: +e.target.value }));
   $('#sun-lat').addEventListener('change', e => {
     const v = Math.min(Math.max(Math.round((+e.target.value || 0) * 10) / 10, -66), 66);
@@ -1471,17 +1612,18 @@
     $('#sun-zip-note').textContent = `Latitude set to ${lat}° for ${zip}.`;
   });
   let playFrame = null;
+  const playButtons = () => [$('#sun-play'), $('#preview-play')];
   function stopPlay() {
     if (playFrame) cancelAnimationFrame(playFrame);
     playFrame = null;
-    $('#sun-play').textContent = 'Play day';
+    playButtons().forEach(b => { b.textContent = 'Play day'; });
     save();
   }
-  $('#sun-play').onclick = () => {
+  $('#sun-play').onclick = $('#preview-play').onclick = () => {
     if (playFrame) { stopPlay(); return; }
     const min = +$('#sun-time').min, max = +$('#sun-time').max;
     if (state.sun.minutes >= max) state.sun.minutes = min;
-    $('#sun-play').textContent = 'Pause';
+    playButtons().forEach(b => { b.textContent = 'Pause'; });
     let last = performance.now();
     const step = now => {
       // One day plays in about 12 seconds.
@@ -1525,6 +1667,29 @@
 
   // Export PNG: inline the piece art so the image is self-contained.
   const svgCache = {};
+  // Draw a copy of the board into a canvas. Piece art is inlined first, because an SVG image cannot load other files.
+  async function drawSvg(svg, vw, vh, scale, background) {
+    // Pond ripples are hidden by page styles, which do not reach an SVG drawn as an image.
+    svg.querySelectorAll('.ripple').forEach(n => n.remove());
+    for (const img of svg.querySelectorAll('image')) {
+      const href = img.getAttribute('href');
+      if (href.startsWith('data:')) continue;
+      if (!svgCache[href]) svgCache[href] = await (await fetch(href)).text();
+      img.setAttribute('href', dataUri(svgCache[href]));
+    }
+    svg.setAttribute('width', vw * scale);
+    svg.setAttribute('height', vh * scale);
+    const img = new Image();
+    img.src = dataUri(new XMLSerializer().serializeToString(svg));
+    await img.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(vw * scale); canvas.height = Math.round(vh * scale);
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = background;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas;
+  }
   $('#png').onclick = async () => {
     boardMode = 'light'; renderBoard();
     const clone = board.cloneNode(true);
@@ -1532,27 +1697,11 @@
     clone.querySelector('#selection')?.remove();
     clone.querySelector('.empty-hint')?.remove();
     if (state.fadeTrees) clone.querySelectorAll('.big-tree').forEach(n => n.setAttribute('opacity', '0.22'));
-    for (const img of clone.querySelectorAll('image')) {
-      const href = img.getAttribute('href');
-      if (href.startsWith('data:')) continue;
-      if (!svgCache[href]) svgCache[href] = await (await fetch(href)).text();
-      img.setAttribute('href', dataUri(svgCache[href]));
-    }
     clone.querySelectorAll('.piece-label').forEach(t => {
       t.setAttribute('style', 'font: 600 13px Inter, sans-serif; fill: #243c32; paint-order: stroke; stroke: #faf7ee; stroke-width: 4px');
     });
-    const [vw, vh] = boardSize(), scale = 2;
-    clone.setAttribute('width', vw * scale);
-    clone.setAttribute('height', vh * scale);
-    const img = new Image();
-    img.src = dataUri(new XMLSerializer().serializeToString(clone));
-    await img.decode();
-    const canvas = document.createElement('canvas');
-    canvas.width = vw * scale; canvas.height = vh * scale;
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#faf7ee';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(img, 0, 0);
+    const [vw, vh] = boardSize();
+    const canvas = await drawSvg(clone, vw, vh, 2, '#faf7ee');
     canvas.toBlob(blob => {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
