@@ -7,7 +7,7 @@
   const M = { l: 34, t: 24, r: 14, b: 14 }; // ruler margins in board units
   const STORE_KEY = 'garden-planner-v1';
   const NS = 'http://www.w3.org/2000/svg';
-  const BIG_TREES = new Set(['shade-tree', 'ornamental-tree', 'small-tree']);
+  const BIG_TREES = new Set(['tree']);
   const PEOPLE_UNDERLAYS = new Set(['lounging-blanket', 'sunbathing-towel']);
 
   // Default outlines for curved shapes, in feet around (0, 0).
@@ -30,9 +30,10 @@
     {
       index: 'A', name: 'Trees & shrubs', desc: 'Canopies and borders',
       pieces: [
-        ['shade-tree', 'Shade tree', 14, 14], ['ornamental-tree', 'Ornamental tree', 10, 10],
-        ['small-tree', 'Small tree', 7, 7], ['leafy-bush', 'Leafy bush', 5, 5],
-        ['flowering-bush', 'Flowering bush', 4, 4], ['compact-shrub', 'Compact shrub', 3, 3],
+        { id: 'tree', name: 'Tree', w: 10, h: 10, resize: 'uniform', kind: 'image',
+          styles: { shade: ['Shade tree', 'shade-tree'], ornamental: ['Ornamental tree', 'ornamental-tree'], small: ['Small tree', 'small-tree'] } },
+        { id: 'bush', name: 'Bush', w: 4, h: 4, resize: 'uniform', kind: 'image',
+          styles: { leafy: ['Leafy bush', 'leafy-bush'], flowering: ['Flowering bush', 'flowering-bush'], compact: ['Compact shrub', 'compact-shrub'] } },
       ],
     },
     {
@@ -40,12 +41,14 @@
       pieces: [
         { id: 'curved-bed', name: 'Curved bed', w: 10, h: 6, layer: 1, kind: 'shape' },
         ['short-hedge', 'Short hedge', 4, 2], ['long-hedge', 'Long hedge', 8, 2],
-        ['flowerbed', 'Flowerbed', 6, 3], ['mixed-flowerbed', 'Mixed flowerbed', 4, 3],
-        ['growing-bed', 'Growing bed', 6, 3], ['raised-growing-bed', 'Raised growing bed', 4, 3],
+        { id: 'flowerbed', name: 'Flowerbed', w: 6, h: 3, resize: 'both', kind: 'bed',
+          styles: { flowers: ['Flowers'], mixed: ['Mixed flowers'] } },
+        { id: 'growing-bed', name: 'Growing bed', w: 6, h: 3, resize: 'both', kind: 'bed',
+          styles: { inground: ['In-ground'], raised: ['Raised'] } },
         { id: 'greenhouse', name: 'Greenhouse', w: 7.5, h: 6, resize: 'both', layer: 1, kind: 'custom' },
         ['round-planter', 'Round planter', 2, 2], ['flower-pot', 'Flower pot', 2.5, 2.5],
         ['square-planter', 'Square planter', 3, 3], ['compost-bin', 'Compost bin', 3, 3],
-        ['wheelie-bin', 'Wheelie bin', 2, 2.5], ['water-feature', 'Water feature', 6, 4],
+        ['wheelie-bin', 'Wheelie bin', 2, 2.5], { id: 'water-feature', name: 'Water feature', w: 6, h: 4, resize: 'both', kind: 'image' },
         ['wheelbarrow', 'Wheelbarrow', 5, 2.5],
       ],
     },
@@ -246,11 +249,41 @@
     return open + `<rect x="1" y="${H / 2 - 2.5}" width="${W - 2}" height="5" fill="#d9bf97" stroke="#8b6a48" stroke-width="1"/>${posts}</svg>`;
   }
   const dataUri = svg => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  function hrefFor(type, w, h) {
+  const styleOf = (def, style) => (def.styles && def.styles[style] ? style : def.styles && Object.keys(def.styles)[0]);
+  function hrefFor(type, w, h, style) {
     const def = DEFS[type];
     if (def.kind === 'shape') return dataUri(shapeSvg(type));
     if (def.kind === 'custom') return dataUri(customSvg(type, w, h));
+    if (def.kind === 'bed') return dataUri(bedSvg(styleOf(def, style), w, h));
+    if (def.styles) return `pieces/${def.styles[styleOf(def, style)][1]}.svg`;
     return `pieces/${type}.svg`;
+  }
+
+  // A rectangular bed at any size: the Figma frame and soil, with plants repeated every foot.
+  function bedSvg(style, wFt, hFt) {
+    const art = window.BED_ART[style], W = wFt * PX, H = hFt * PX;
+    return `<svg xmlns="${NS}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
+      `<defs><pattern id="t" width="48" height="48" patternUnits="userSpaceOnUse">${art.tile}</pattern>` +
+      `<clipPath id="c"><rect x="5" y="5" width="${W - 10}" height="${H - 10}" rx="2"/></clipPath></defs>` +
+      `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="4" fill="${art.frame}" stroke="${art.edge}" stroke-width="1.5"/>` +
+      `<rect x="5" y="5" width="${W - 10}" height="${H - 10}" rx="2" fill="${art.soil}" stroke="${art.edge}" stroke-width=".8"/>` +
+      `<rect x="5" y="5" width="${W - 10}" height="${H - 10}" fill="url(#t)" clip-path="url(#c)"/></svg>`;
+  }
+
+  // Older plans used one piece per variety. Map them to the merged pieces.
+  const RENAMED = {
+    'shade-tree': ['tree', 'shade'], 'ornamental-tree': ['tree', 'ornamental'], 'small-tree': ['tree', 'small'],
+    'leafy-bush': ['bush', 'leafy'], 'flowering-bush': ['bush', 'flowering'], 'compact-shrub': ['bush', 'compact'],
+    'mixed-flowerbed': ['flowerbed', 'mixed'], 'raised-growing-bed': ['growing-bed', 'raised'],
+    'greenhouse-bay': ['greenhouse'], '3-bay-greenhouse': ['greenhouse'],
+  };
+  function migrate(it) {
+    if (!it || typeof it !== 'object') return it;
+    const r = RENAMED[it.type];
+    if (r) { it.type = r[0]; if (r[1]) it.style = r[1]; }
+    const def = DEFS[it.type];
+    if (def && def.styles) it.style = styleOf(def, it.style);
+    return it;
   }
 
   /* ---------- State ---------- */
@@ -268,7 +301,7 @@
       const s = JSON.parse(localStorage.getItem(STORE_KEY));
       if (!(s && s.plans && s.plans.A && s.plans.B)) return null;
       // Drop pieces that no longer exist in the catalog.
-      for (const k of ['A', 'B']) s.plans[k].items = s.plans[k].items.filter(i => DEFS[i.type]);
+      for (const k of ['A', 'B']) s.plans[k].items = s.plans[k].items.map(migrate).filter(i => i && DEFS[i.type]);
       return s;
     } catch { return null; }
   }
@@ -347,6 +380,7 @@
     let [lw, lh] = inv(px - x0, py - y0);
     lw = Math.min(Math.max(snap(lw), 1), 200);
     lh = def.resize === 'both' ? Math.min(Math.max(snap(lh), 1), 200) : it.h;
+    if (def.resize === 'uniform') lw = lh = Math.min(Math.max(snap(Math.max(lw, inv(px - x0, py - y0)[1])), 1), 200);
     it.w = lw; it.h = lh;
     const [hx, hy] = fwd(lw / 2, lh / 2);
     it.cx = x0 + hx; it.cy = y0 + hy;
@@ -385,8 +419,9 @@
         let size = `${fmt(p.w)} × ${fmt(p.h)}${p.resize ? ', resizable' : ''}`;
         if (p.kind === 'shape') size = 'Reshape with points';
         b.setAttribute('aria-label', `Add ${p.name}`);
-        const tw = p.id === 'fence' ? 8 : (p.kind === 'custom' ? Math.min(p.w, 8) : p.w);
-        const th = p.id === 'fence' ? 0.5 : (p.kind === 'custom' ? Math.min(p.h, 6) : p.h);
+        const tw = p.id === 'fence' ? 8 : (p.kind === 'custom' || p.kind === 'bed' ? Math.min(p.w, 8) : p.w);
+        const th = p.id === 'fence' ? 0.5 : (p.kind === 'custom' || p.kind === 'bed' ? Math.min(p.h, 6) : p.h);
+        if (p.styles) size = `${Object.keys(p.styles).length} styles, resizable`;
         b.innerHTML = `<span class="thumb"><img alt="" draggable="false" src="${hrefFor(p.id, tw, th)}"></span>` +
           `<span class="name">${p.name}</span><span class="size">${size}</span>`;
         grid.appendChild(b);
@@ -457,7 +492,7 @@
       g.innerHTML = shapeInner(it.type, it.pts, it.width, it.surface);
     } else {
       g.setAttribute('transform', transformFor(it));
-      el('image', { href: hrefFor(it.type, it.w, it.h), width: it.w * PX, height: it.h * PX, preserveAspectRatio: 'none' }, g);
+      el('image', { href: hrefFor(it.type, it.w, it.h, it.style), width: it.w * PX, height: it.h * PX, preserveAspectRatio: 'none' }, g);
       el('rect', { width: it.w * PX, height: it.h * PX, fill: 'transparent' }, g);
     }
     const title = el('title', {}, g);
@@ -477,7 +512,7 @@
       g.setAttribute('transform', transformFor(it));
       if (artChanged) {
         const [img, hit] = g.children;
-        img.setAttribute('href', hrefFor(it.type, it.w, it.h));
+        img.setAttribute('href', hrefFor(it.type, it.w, it.h, it.style));
         for (const n of [img, hit]) { n.setAttribute('width', it.w * PX); n.setAttribute('height', it.h * PX); }
       }
     }
@@ -515,7 +550,7 @@
     const W = it.w * PX, H = it.h * PX;
     el('rect', { x: -3, y: -3, width: W + 6, height: H + 6, rx: 4, class: 'sel-box' }, g);
     const def = DEFS[it.type];
-    if (def.resize === 'both') el('circle', { cx: W, cy: H, r: 7, class: 'handle', 'data-handle': '1' }, g);
+    if (def.resize === 'both' || def.resize === 'uniform') el('circle', { cx: W, cy: H, r: 7, class: 'handle', 'data-handle': '1' }, g);
     if (def.resize === 'length') el('circle', { cx: W, cy: H / 2, r: 7, class: 'handle ew', 'data-handle': '1' }, g);
   }
 
@@ -538,11 +573,18 @@
         '<label class="field">Surface<select id="in-surface">' +
         Object.entries(SURFACES).map(([k, v]) => `<option value="${k}"${k === it.surface ? ' selected' : ''}>${v}</option>`).join('') +
         '</select></label>';
+    } else if (def.resize === 'uniform') {
+      body = `<label class="field">Spread (ft)<input id="in-w" type="number" min="1" max="200" step="0.5" value="${it.w}"></label>`;
     } else if (def.resize) {
       body = '<div class="pair">' +
         `<label class="field">${def.resize === 'length' ? 'Length' : 'Width'} (ft)<input id="in-w" type="number" min="1" max="200" step="0.5" value="${it.w}"></label>` +
         (def.resize === 'both' ? `<label class="field">Length (ft)<input id="in-h" type="number" min="1" max="200" step="0.5" value="${it.h}"></label>` : '') +
         '</div>';
+    }
+    if (def.styles) {
+      body = '<label class="field">Style<select id="in-style">' +
+        Object.entries(def.styles).map(([k, v]) => `<option value="${k}"${k === it.style ? ' selected' : ''}>${v[0]}</option>`).join('') +
+        '</select></label>' + body;
     }
     const tip = isShape(it)
       ? '<p class="tip">Drag a point to reshape. Click the edge to add a point. Select a point and press Delete to remove it.</p>'
@@ -563,6 +605,7 @@
         const v = Math.min(Math.max(snap(+input.value || 1), 1), 200);
         edit(i => {
           if (id === 'in-w') i.w = v; else i.h = v;
+          if (DEFS[i.type].resize === 'uniform') i.h = i.w;
           place(i, i.cx, i.cy);
         });
       });
@@ -571,6 +614,7 @@
       const v = Math.min(Math.max(snap(+e.target.value || 1), 1), 20);
       edit(i => { i.width = v; });
     });
+    $('#in-style')?.addEventListener('change', e => edit(i => { i.style = e.target.value; }));
     $('#in-surface')?.addEventListener('change', e => edit(i => { i.surface = e.target.value; }));
     $('#act-rotate').onclick = () => rotateSelected();
     $('#act-dup').onclick = () => duplicateSelected();
@@ -652,6 +696,7 @@
       if (type === 'curved-path') { it.width = 3; it.surface = 'gravel'; }
     } else {
       it = { uid: uid(), type, cx: 0, cy: 0, w: def.w, h: def.h, rot: 0, label: '' };
+      if (def.styles) it.style = styleOf(def);
     }
     place(it, cx, cy);
     plan().items.push(it);
@@ -847,7 +892,7 @@
     const other = state.active === 'A' ? 'B' : 'A';
     $('#copy').textContent = `Copy to Plan ${other}`;
     $('#trees').setAttribute('aria-pressed', String(state.fadeTrees));
-    $('#trees').textContent = state.fadeTrees ? 'Show large trees' : 'Fade large trees';
+    $('#trees').textContent = state.fadeTrees ? 'Show trees' : 'Fade trees';
     $('#undo').disabled = !undoStack.length;
     $('#redo').disabled = !redoStack.length;
     const p = plan();
@@ -975,7 +1020,8 @@
     // Rebuild each item from known fields only, with numbers checked.
     const num = (v, lo, hi, dflt) => (Number.isFinite(+v) ? Math.min(Math.max(+v, lo), hi) : dflt);
     const items = [];
-    for (const i of d.items.slice(0, 500)) {
+    for (const raw of d.items.slice(0, 500)) {
+      const i = migrate(raw);
       const def = i && DEFS[i.type];
       if (!def) continue;
       const base = { uid: uid(), type: i.type, label: String(i.label || '').slice(0, 40) };
@@ -992,6 +1038,8 @@
           w: def.resize ? num(i.w, 1, 200, def.w) : def.w,
           h: def.resize === 'both' ? num(i.h, 1, 200, def.h) : def.h,
         });
+        if (def.resize === 'uniform') base.h = base.w;
+        if (def.styles) base.style = styleOf(def, i.style);
       }
       items.push(base);
     }
