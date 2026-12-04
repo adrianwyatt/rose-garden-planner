@@ -779,6 +779,73 @@
   }
   const board = $('#board');
 
+  /* ---------- Read-only 3D preview ---------- */
+  const previewDialog = $('#preview-3d'), previewHost = $('#preview-viewport');
+  let preview = null, previewRequest = 0;
+  const previewControls = enabled => {
+    for (const id of ['preview-zoom-in', 'preview-zoom-out', 'preview-reset']) $('#' + id).disabled = !enabled;
+  };
+  function previewError(error) {
+    console.error('Unable to display the 3D garden preview:', error);
+    preview?.dispose();
+    preview = null;
+    previewHost.setAttribute('aria-busy', 'false');
+    $('#preview-status').hidden = false;
+    $('#preview-status').textContent = 'The 3D preview could not be displayed. It needs a browser with WebGL 2 and hardware acceleration. Try again or close this window to keep editing in 2D; your plan is unchanged.';
+    $('#preview-retry').hidden = false;
+    previewControls(false);
+  }
+  async function openPreview() {
+    stopPlay();
+    if (!previewDialog.open) previewDialog.showModal();
+    const request = ++previewRequest;
+    preview?.dispose();
+    preview = null;
+    previewControls(false);
+    previewHost.setAttribute('aria-busy', 'true');
+    $('#preview-status').hidden = false;
+    $('#preview-status').textContent = 'Growing your 3D garden...';
+    $('#preview-retry').hidden = true;
+    $('#preview-title').textContent = `Plan ${state.active} in 3D`;
+    try {
+      const { createPreview } = await import('./viewer-3d.js?v=65');
+      if (request !== previewRequest || !previewDialog.open) return;
+      const p = plan();
+      const snapshot = {
+        w: p.w, h: p.h,
+        items: p.items.map(it => ({
+          ...it,
+          modelHeight: it.height ?? HEIGHTS[it.type],
+          layer: DEFS[it.type].layer,
+          category: CATEGORIES.find(cat => cat.pieces.some(def => def.id === it.type)).index,
+          outline: isShape(it) ? sample(it.pts, CLOSED.has(it.type)).map(point => point.p) : null,
+        })),
+      };
+      preview = createPreview(previewHost, snapshot, {
+        fadeTrees: state.fadeTrees,
+        dark: document.documentElement.dataset.theme === 'dark',
+        onError: previewError,
+      });
+      previewHost.setAttribute('aria-busy', 'false');
+      $('#preview-status').hidden = p.items.length > 0;
+      $('#preview-status').textContent = 'Your garden is empty. Close the preview and add pieces to the 2D board to see them here.';
+      previewControls(true);
+    } catch (error) {
+      if (request === previewRequest && previewDialog.open) previewError(error);
+    }
+  }
+  $('#view-3d').onclick = openPreview;
+  $('#preview-retry').onclick = openPreview;
+  $('#preview-reset').onclick = () => preview?.reset();
+  $('#preview-zoom-in').onclick = () => preview?.zoom(.8);
+  $('#preview-zoom-out').onclick = () => preview?.zoom(1.25);
+  previewDialog.addEventListener('close', () => {
+    previewRequest++;
+    preview?.dispose();
+    preview = null;
+    $('#view-3d').focus();
+  });
+
   /* ---------- Library ---------- */
   // Other words that find a piece in search: old names and common synonyms.
   const ALIASES = {
@@ -1371,6 +1438,7 @@
 
   /* ---------- Keyboard ---------- */
   document.addEventListener('keydown', e => {
+    if (previewDialog.open) return;
     if (e.target.matches && e.target.matches('input, textarea, select')) return;
     const mod = e.metaKey || e.ctrlKey;
     if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }

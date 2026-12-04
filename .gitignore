@@ -1,3 +1,6 @@
 .claude/
 .DS_Store
 wireframes-*.html
+node_modules/
+test-results/
+playwright-report/

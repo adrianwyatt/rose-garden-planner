@@ -1,0 +1,14 @@
+{
+  "name": "rose-garden-planner",
+  "private": true,
+  "scripts": {
+    "vendor": "node tools/vendor-three.mjs",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
+}
